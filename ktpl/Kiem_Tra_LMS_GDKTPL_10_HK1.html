@@ -1,0 +1,4298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kiểm tra ôn tập cuối kì 1 – GDKTPL 10</title>
+  <style>
+/* ==========================================================================
+   LMS Kiểm tra GDKTPL 10 – Giao diện tối giản, tập trung làm bài
+   ========================================================================== */
+
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --border: #d5dbe3;
+  --border-strong: #b8c2cf;
+  --ink: #1e293b;
+  --ink-muted: #475569;
+  --ink-subtle: #64748b;
+
+  /* Single institutional slate-blue accent */
+  --accent: #234567;
+  --accent-hover: #1b3652;
+  --accent-tint: #eef3f8;
+  --accent-border: #8aa3bd;
+
+  /* Muted amber ONLY for pinned markers */
+  --pin: #9a5204;
+  --pin-bg: #fffbeb;
+  --pin-border: #d9a036;
+
+  /* Post-submission grading colors ONLY after submit */
+  --ok: #166534;
+  --ok-bg: #f0fdf4;
+  --ok-border: #86c79c;
+
+  --alt: #1e5b6e;
+  --alt-bg: #f0f9fb;
+  --alt-border: #7cb7c7;
+
+  --err: #991b1b;
+  --err-bg: #fef2f2;
+  --err-border: #dba2a2;
+
+  --warn-time: #991b1b;
+  --warn-time-bg: #fef2f2;
+
+  --radius: 6px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --header-height: 60px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+label,
+input,
+select,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:where(a:any-link, button, input, select, summary, .table-wrapper):focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 38px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-subtle);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-subtle);
+}
+
+.btn-lg {
+  min-block-size: 44px;
+  padding: 0 28px;
+  font-size: 1rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Start Screen
+   ========================================================================== */
+
+.start-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+}
+
+.start-card {
+  width: 100%;
+  max-width: 740px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.start-kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-subtle);
+  margin-bottom: 8px;
+}
+
+.start-title {
+  font-size: 1.5625rem;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.start-subtitle {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.spec-item {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spec-label {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.spec-value {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* Configurator Panel */
+.config-panel {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.config-head {
+  margin-bottom: 12px;
+}
+
+.config-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.config-sub {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.preset-btn {
+  min-block-size: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.preset-btn.is-active {
+  background: var(--accent-tint);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.config-field {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.config-field-wide {
+  grid-column: 1 / -1;
+}
+
+.config-time-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.stepper-time {
+  width: 220px;
+  max-width: 100%;
+}
+
+.config-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.config-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.config-hint {
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.stepper-btn {
+  min-inline-size: 40px;
+  min-block-size: 40px;
+  border: 0;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.stepper-btn:first-child {
+  border-right: 1px solid var(--border);
+}
+
+.stepper-btn:last-child {
+  border-left: 1px solid var(--border);
+}
+
+.stepper-btn:hover:not(:disabled) {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.stepper-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stepper-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-block-size: 40px;
+  padding: 6px 8px;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+
+.stepper-input::-webkit-outer-spin-button,
+.stepper-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.stepper-input:disabled {
+  background: var(--surface-subtle);
+  color: var(--ink-subtle);
+  cursor: not-allowed;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 32px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.config-error {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--err-bg);
+  border: 1px solid var(--err-border);
+  color: var(--err);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.start-table-wrap {
+  margin-bottom: 18px;
+}
+
+.start-notes {
+  padding-left: 20px;
+  color: var(--ink-muted);
+  font-size: 0.90625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+/* Reference Essay Accordion */
+.essay-ref-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  margin-bottom: 20px;
+}
+
+.essay-ref-summary {
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.essay-ref-body {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 0.9rem;
+}
+
+.essay-ref-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.essay-ref-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.essay-ref-q {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.essay-ref-context {
+  padding: 10px 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.essay-ref-subhead {
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.essay-ref-bullets {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--ink);
+}
+
+.start-actions {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+/* ==========================================================================
+   Sticky Header
+   ========================================================================== */
+
+.lms-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  min-block-size: var(--header-height);
+}
+
+.lms-header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.header-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.mode-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.mode-badge.is-review {
+  background: var(--accent-tint);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.header-stat {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.header-score-pill {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.timer-box.timer-warning {
+  color: var(--warn-time);
+  background: var(--warn-time-bg);
+  border-color: var(--err-border);
+}
+
+/* ==========================================================================
+   Two-Column LMS Workspace
+   ========================================================================== */
+
+.workspace {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 20px;
+  align-items: start;
+}
+
+.questions-column,
+#questions-container {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   Score Banner (Review mode)
+   ========================================================================== */
+
+.score-banner {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.score-banner-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.score-banner-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.score-banner-meta {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.timeout-note {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--pin-bg);
+  border: 1px solid var(--pin-border);
+  color: var(--pin);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.score-total-box {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-total-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-subtle);
+}
+
+.score-total-num {
+  font-size: 2rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.score-total-max {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.score-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.score-part-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  background: var(--surface-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-part-label {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.score-part-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.score-part-detail {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-subtle);
+  margin-top: 2px;
+}
+
+.score-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Section Headers & Question Cards
+   ========================================================================== */
+
+.part-heading {
+  padding: 10px 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+.part-heading:first-child {
+  margin-top: 0;
+}
+
+.part-heading h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.part-heading p {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  scroll-margin-top: 78px;
+}
+
+.q-card.is-pinned {
+  border-left: 4px solid var(--pin-border);
+}
+
+.q-card.is-graded-ok {
+  border-left: 4px solid var(--ok);
+}
+
+.q-card.is-graded-err {
+  border-left: 4px solid var(--err);
+}
+
+.q-card.is-target {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.q-num {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.q-tag {
+  font-size: 0.8125rem;
+  color: var(--ink-subtle);
+}
+
+.dual-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--alt-bg);
+  border: 1px solid var(--alt-border);
+  color: var(--alt);
+}
+
+.q-result-badge {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.q-result-badge.is-ok {
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.q-result-badge.is-err {
+  color: var(--err);
+  background: var(--err-bg);
+  border-color: var(--err-border);
+}
+
+.pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pin-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.pin-btn[aria-pressed="true"] {
+  background: var(--pin-bg);
+  border-color: var(--pin-border);
+  color: var(--pin);
+  font-weight: 600;
+}
+
+.q-stem {
+  font-size: 0.96875rem;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.q-passage {
+  margin: 10px 0 14px;
+  padding: 12px 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.q-passage p + p {
+  margin-top: 8px;
+}
+
+.q-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Part I: ABCD Options
+   ========================================================================== */
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  min-block-size: 42px;
+}
+
+.option-label:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.option-label input[type="radio"] {
+  margin: 4px 0 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.option-label.is-selected {
+  background: var(--accent-tint);
+  border-color: var(--accent-border);
+}
+
+.option-label.is-correct-choice {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok);
+}
+
+.option-label.is-alt-choice {
+  background: var(--alt-bg);
+  border-color: var(--alt-border);
+  color: var(--alt);
+}
+
+.option-label.is-wrong-choice {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err);
+}
+
+.option-label.is-locked {
+  cursor: default;
+}
+
+.option-letter {
+  font-weight: 700;
+  min-width: 20px;
+}
+
+.option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.option-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Part II: True / False Statements
+   ========================================================================== */
+
+.tf-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.tf-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tf-row:last-child {
+  border-bottom: 0;
+}
+
+.tf-row.is-stmt-ok {
+  background: var(--ok-bg);
+}
+
+.tf-row.is-stmt-err {
+  background: var(--err-bg);
+}
+
+.tf-text {
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.tf-label-char {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.tf-controls {
+  display: inline-flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tf-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tf-choice input[type="radio"] {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+.tf-choice.is-selected {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tf-choice.is-locked {
+  cursor: default;
+}
+
+.tf-feedback {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  color: var(--ink);
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.tf-feedback-tag {
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.tf-feedback-tag.is-ok {
+  color: var(--ok);
+}
+
+.tf-feedback-tag.is-err {
+  color: var(--err);
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+.table-wrapper {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  max-inline-size: 100%;
+  margin: 10px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 8px 12px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  white-space: normal;
+}
+
+.data-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--surface-subtle);
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border);
+  padding: 7px 9px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.data-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 7px 9px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.data-table tr > *:last-child {
+  border-right: 0;
+}
+
+.data-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.data-table td.num-cell {
+  text-align: right;
+  padding-right: 12px;
+}
+
+.start-table thead th:nth-child(2),
+.start-table tbody td:nth-child(2) {
+  text-align: left;
+  white-space: normal;
+}
+
+/* ==========================================================================
+   Explanation Block (Review Mode)
+   ========================================================================== */
+
+.answer-explanation {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.answer-explanation-head {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.answer-explanation-head .ans-val {
+  color: var(--ok);
+}
+
+.answer-explanation-head .ans-alt {
+  color: var(--alt);
+}
+
+.answer-exp-text {
+  margin-top: 4px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Right Navigation Column
+   ========================================================================== */
+
+.nav-column {
+  position: sticky;
+  top: 76px;
+}
+
+.nav-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+
+.nav-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-panel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.nav-panel-sub {
+  font-size: 0.8125rem;
+  color: var(--ink-subtle);
+  margin-top: 2px;
+}
+
+.drawer-close-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.drawer-close-btn:hover {
+  background: var(--surface-subtle);
+}
+
+.mobile-nav-backdrop,
+.mobile-bottom-bar {
+  display: none;
+}
+
+.jump-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jump-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.jump-select {
+  width: 100%;
+  min-block-size: 40px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 1rem;
+}
+
+.filter-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.filter-tab {
+  min-block-size: 30px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.filter-tab:hover {
+  color: var(--ink);
+}
+
+.filter-tab.is-active {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--accent);
+}
+
+.nav-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-group-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.nav-cell {
+  position: relative;
+  min-block-size: 36px;
+  min-inline-size: 32px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.nav-cell:hover {
+  border-color: var(--accent);
+}
+
+.nav-cell.is-partial {
+  border-style: dashed;
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.nav-cell.is-answered {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.nav-cell.is-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.nav-cell.is-err {
+  background: var(--err-bg);
+  border-color: var(--err);
+  color: var(--err);
+}
+
+.nav-cell.is-pinned::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 10px 10px 0;
+  border-color: transparent var(--pin-border) transparent transparent;
+  border-top-right-radius: 3px;
+}
+
+.nav-cell.is-dimmed {
+  opacity: 0.35;
+}
+
+.nav-legend {
+  list-style: none;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-swatch {
+  position: relative;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.legend-swatch.is-answered {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.legend-swatch.is-partial {
+  border-style: dashed;
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.legend-swatch.is-pinned::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 7px 7px 0;
+  border-color: transparent var(--pin-border) transparent transparent;
+}
+
+.legend-swatch.is-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+
+.legend-swatch.is-err {
+  background: var(--err-bg);
+  border-color: var(--err);
+}
+
+.nav-panel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   Cross-Browser Submit Confirmation Modal
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-x-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-x-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.dialog-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dialog-desc {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.dialog-stats {
+  list-style: none;
+  padding: 12px 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+/* ==========================================================================
+   Responsive Adjustments (PC >= 960px | Tablet & Mobile <= 959px)
+   ========================================================================== */
+
+@media (max-width: 959px) {
+  .lms-header {
+    min-block-size: 52px;
+  }
+
+  .lms-header-inner {
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .header-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .header-title {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .mode-badge {
+    font-size: 0.7rem;
+    padding: 1px 6px;
+  }
+
+  .header-stat-desktop,
+  .header-action-desktop {
+    display: none;
+  }
+
+  .header-status {
+    flex-wrap: nowrap;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .timer-box {
+    padding: 4px 8px;
+    font-size: 0.875rem;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 12px calc(88px + env(safe-area-inset-bottom));
+    gap: 14px;
+  }
+
+  .q-card {
+    scroll-margin-top: 66px;
+  }
+
+  .mobile-nav-backdrop:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 890;
+    background: rgba(15, 23, 42, 0.42);
+  }
+
+  .nav-column {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 900;
+  }
+
+  .nav-column.is-drawer-open {
+    display: block;
+  }
+
+  .nav-panel {
+    border-radius: 12px 12px 0 0;
+    border-bottom: 0;
+    max-height: min(82dvh, 620px);
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .drawer-close-btn {
+    display: inline-flex;
+  }
+
+  .nav-panel-actions {
+    display: none;
+  }
+
+  .nav-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .mobile-bottom-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 800;
+    background: var(--surface);
+    border-top: 1px solid var(--border-strong);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav-btn {
+    flex: 1;
+    min-block-size: 44px;
+    padding: 0 12px;
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-action-btn {
+    min-inline-size: 116px;
+    min-block-size: 44px;
+    padding: 0 16px;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .start-screen {
+    padding: 16px 12px;
+    align-items: flex-start;
+  }
+
+  .start-card {
+    padding: 18px;
+  }
+
+  .start-title {
+    font-size: 1.3125rem;
+  }
+
+  .start-actions .btn-lg {
+    width: 100%;
+  }
+
+  .spec-grid,
+  .config-grid,
+  .score-breakdown {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .config-panel {
+    padding: 12px;
+  }
+
+  .preset-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preset-btn {
+    min-block-size: 40px;
+    text-align: center;
+  }
+
+  .stepper-time {
+    width: 100%;
+  }
+
+  .score-banner-actions .btn {
+    flex: 1;
+    min-block-size: 42px;
+  }
+
+  .q-card {
+    padding: 14px;
+  }
+
+  .option-label {
+    min-block-size: 46px;
+    padding: 11px 12px;
+  }
+
+  .option-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+  }
+
+  .tf-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .tf-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .tf-choice {
+    justify-content: center;
+    min-block-size: 42px;
+  }
+
+  .score-banner {
+    padding: 16px;
+  }
+
+  .score-total-box {
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions .btn {
+    width: 100%;
+    min-block-size: 46px;
+  }
+}
+
+@media (pointer: coarse) {
+  .pin-btn,
+  .tf-choice,
+  .nav-cell,
+  .filter-tab {
+    min-block-size: 40px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
+
+  <!-- Live region centralized for status announcements -->
+  <div id="live-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-assertive" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="start-screen">
+    <main id="start-main" class="start-card" aria-labelledby="start-title">
+      <p class="start-kicker">Hệ thống kiểm tra trực tuyến mô phỏng LMS</p>
+      <h1 id="start-title" class="start-title">Kiểm tra ôn tập cuối kì 1<br>Môn Giáo dục Kinh tế và Pháp luật – Khối 10</h1>
+      <p class="start-subtitle">Năm học 2026–2027 · Dữ liệu trích xuất từ đề cương ôn tập</p>
+
+      <div class="spec-grid" aria-label="Thông tin bài kiểm tra">
+        <div class="spec-item">
+          <span class="spec-label">Thời gian quy định</span>
+          <strong class="spec-value" id="spec-duration">30 phút</strong>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Tổng số câu hỏi</span>
+          <strong class="spec-value" id="spec-total-questions">28 câu</strong>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Thang điểm</span>
+          <strong class="spec-value" id="spec-scale">10,00 điểm</strong>
+        </div>
+      </div>
+
+      <section class="config-panel" aria-labelledby="config-heading">
+        <div class="config-head">
+          <h2 id="config-heading" class="config-title">Tùy chỉnh phiên kiểm tra</h2>
+          <p class="config-sub">Chọn số câu cho từng phần và thời gian làm bài</p>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Cấu hình nhanh">
+          <button type="button" class="preset-btn is-active" data-preset="standard" aria-pressed="true">Chuẩn LMS (24/4 · 30p)</button>
+          <button type="button" class="preset-btn" data-preset="exam45" aria-pressed="false">Đề 45 phút (24/4 · 45p)</button>
+          <button type="button" class="preset-btn" data-preset="quick" aria-pressed="false">Ôn nhanh (12/2 · 15p)</button>
+          <button type="button" class="preset-btn" data-preset="full" aria-pressed="false">Toàn bộ đề cương (30/8 · 45p)</button>
+        </div>
+
+        <div class="config-grid">
+          <div class="config-field">
+            <div class="config-label-row">
+              <label for="cfg-p1" class="config-label">Phần I – Trắc nghiệm ABCD</label>
+              <span class="config-hint" id="cfg-p1-hint">0–30 câu</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-target="cfg-p1" data-step="-1" aria-label="Giảm số câu Phần I">−</button>
+              <input type="number" id="cfg-p1" class="stepper-input" min="0" max="30" step="1" value="24" inputmode="numeric" aria-describedby="cfg-p1-hint">
+              <button type="button" class="stepper-btn" data-target="cfg-p1" data-step="1" aria-label="Tăng số câu Phần I">+</button>
+            </div>
+          </div>
+
+          <div class="config-field">
+            <div class="config-label-row">
+              <label for="cfg-p2" class="config-label">Phần II – Trắc nghiệm Đúng / Sai</label>
+              <span class="config-hint" id="cfg-p2-hint">0–8 câu</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-target="cfg-p2" data-step="-1" aria-label="Giảm số câu Phần II">−</button>
+              <input type="number" id="cfg-p2" class="stepper-input" min="0" max="8" step="1" value="4" inputmode="numeric" aria-describedby="cfg-p2-hint">
+              <button type="button" class="stepper-btn" data-target="cfg-p2" data-step="1" aria-label="Tăng số câu Phần II">+</button>
+            </div>
+          </div>
+
+          <div class="config-field config-field-wide">
+            <div class="config-label-row">
+              <label for="cfg-minutes" class="config-label">Thời gian làm bài (phút)</label>
+              <span class="config-hint" id="cfg-minutes-hint">1–180 phút</span>
+            </div>
+            <div class="config-time-row">
+              <div class="stepper stepper-time">
+                <button type="button" class="stepper-btn" id="cfg-min-dec" data-target="cfg-minutes" data-step="-5" aria-label="Giảm 5 phút">−</button>
+                <input type="number" id="cfg-minutes" class="stepper-input" min="1" max="180" step="1" value="30" inputmode="numeric" aria-describedby="cfg-minutes-hint">
+                <button type="button" class="stepper-btn" id="cfg-min-inc" data-target="cfg-minutes" data-step="5" aria-label="Tăng 5 phút">+</button>
+              </div>
+              <label class="checkbox-label" for="cfg-unlimited">
+                <input type="checkbox" id="cfg-unlimited">
+                <span>Không giới hạn thời gian (đếm giờ tiến)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <p id="cfg-error" class="config-error" role="alert" hidden>Vui lòng chọn ít nhất 1 câu hỏi để bắt đầu làm bài.</p>
+      </section>
+
+      <div class="table-wrapper start-table-wrap" tabindex="0" role="region" aria-labelledby="structure-caption">
+        <table class="data-table start-table">
+          <caption id="structure-caption">Cấu trúc đề kiểm tra ngẫu nhiên (không tính tự luận vào điểm LMS)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Phần</th>
+              <th scope="col">Dạng câu hỏi</th>
+              <th scope="col">Số câu</th>
+              <th scope="col">Điểm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Phần I</th>
+              <td>Trắc nghiệm nhiều lựa chọn (A, B, C, D)</td>
+              <td class="num-cell" id="tbl-p1-count">24 câu</td>
+              <td class="num-cell" id="tbl-p1-pts">6,00 đ</td>
+            </tr>
+            <tr>
+              <th scope="row">Phần II</th>
+              <td>Trắc nghiệm Đúng – Sai (4 ý ngẫu nhiên/câu)</td>
+              <td class="num-cell" id="tbl-p2-count">4 câu</td>
+              <td class="num-cell" id="tbl-p2-pts">4,00 đ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="start-notes">
+        <li>Mặc định chuẩn LMS gồm <strong>28 câu / 30 phút</strong> rút ngẫu nhiên từ ngân hàng 38 câu trắc nghiệm đề cương (30 câu ABCD phân bổ đều 5 chủ đề + 8 câu tình huống Đúng – Sai).</li>
+        <li>Phần II chấm theo thang điểm chuẩn LMS THPT: đúng 1 ý được <strong>0,10 đ</strong> · 2 ý được <strong>0,25 đ</strong> · 3 ý được <strong>0,50 đ</strong> · 4 ý được <strong>1,00 đ</strong> (tự động quy đổi về thang <strong>10,00 điểm</strong> khi đổi số lượng câu).</li>
+        <li>Thứ tự đáp án A, B, C, D và các ý a, b, c, d trong từng tình huống Đúng – Sai được đảo ngẫu nhiên ở mỗi lượt làm bài (riêng <em>Câu 11</em> đề gốc in trùng 2 đáp án <em>“địa phương”</em> nên hệ thống chấp nhận cả 2).</li>
+        <li>Có thể <strong>ghim câu hỏi</strong> để xem lại sau và dùng <strong>khung chọn câu hỏi</strong> để di chuyển nhanh đến từng câu hoặc đáp án kèm giải thích chi tiết sau khi nộp bài.</li>
+      </ul>
+
+      <details class="essay-ref-details">
+        <summary class="essay-ref-summary">Xem tham khảo: 3 câu hỏi Tự luận &amp; Hướng dẫn giải trong đề cương</summary>
+        <div id="essay-ref-container" class="essay-ref-body"></div>
+      </details>
+
+      <div class="start-actions">
+        <button type="button" id="start-btn" class="btn btn-primary btn-lg">Bắt đầu làm bài</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- EXAM & REVIEW WORKSPACE -->
+  <div id="exam-screen" class="exam-screen" hidden>
+    <header class="lms-header">
+      <div class="lms-header-inner">
+        <div class="header-brand">
+          <span class="header-title">GDKTPL 10 – Kiểm tra cuối kì 1</span>
+          <span id="mode-badge" class="mode-badge">Đang làm bài</span>
+        </div>
+
+        <div class="header-status">
+          <span class="header-stat header-stat-desktop">Đã làm: <strong id="header-answered">0/28</strong></span>
+          <span class="header-stat header-stat-desktop">Đã ghim: <strong id="header-pinned">0</strong></span>
+          <span id="header-score-pill" class="header-score-pill" hidden></span>
+          <div class="timer-box" id="timer-box" aria-label="Thời gian còn lại">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span id="timer-display" class="timer-value">30:00</span>
+          </div>
+          <button type="button" id="header-action-btn" class="btn btn-primary header-action-desktop">Nộp bài</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- LEFT: QUESTIONS / REVIEW -->
+      <main id="main-content" class="questions-column" tabindex="-1">
+        <h1 id="exam-main-heading" class="visually-hidden">Bài kiểm tra Giáo dục Kinh tế và Pháp luật 10</h1>
+
+        <!-- Score summary banner shown only after submission -->
+        <section id="score-banner" class="score-banner" aria-labelledby="score-banner-title" hidden></section>
+
+        <!-- Empty filter state -->
+        <div id="empty-filter-msg" class="empty-filter-msg" hidden>
+          <p id="empty-filter-text">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>
+          <button type="button" id="reset-filter-btn" class="btn btn-secondary">Hiện tất cả câu hỏi</button>
+        </div>
+
+        <div id="questions-container"></div>
+      </main>
+
+      <!-- MOBILE BACKDROP FOR NAV DRAWER -->
+      <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+
+      <!-- RIGHT: QUESTION & ANSWER NAVIGATION PANEL -->
+      <aside id="nav-column" class="nav-column" aria-label="Khung chọn câu hỏi và đáp án">
+        <div class="nav-panel">
+          <div class="nav-panel-head">
+            <div>
+              <h2 class="nav-panel-title" id="nav-panel-title">Khung chọn câu hỏi</h2>
+              <p class="nav-panel-sub" id="nav-panel-sub">Chọn số câu để di chuyển nhanh</p>
+            </div>
+            <button type="button" id="close-nav-drawer-btn" class="drawer-close-btn" aria-label="Đóng khung chọn câu hỏi">Đóng ✕</button>
+          </div>
+
+          <div class="jump-control">
+            <label for="jump-select" class="jump-label">Di chuyển đến câu / đáp án</label>
+            <select id="jump-select" class="jump-select"></select>
+          </div>
+
+          <div class="filter-tabs" role="group" aria-label="Lọc danh sách câu hỏi">
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">Tất cả</button>
+            <button type="button" class="filter-tab" data-filter="pending" id="filter-pending-btn" aria-pressed="false">Chưa làm</button>
+            <button type="button" class="filter-tab" data-filter="pinned" aria-pressed="false">Đã ghim</button>
+          </div>
+
+          <nav id="nav-grid-container" class="nav-groups" aria-label="Danh sách câu hỏi theo phần"></nav>
+
+          <ul class="nav-legend" id="nav-legend" aria-label="Chú thích trạng thái câu hỏi"></ul>
+
+          <div class="nav-panel-actions">
+            <button type="button" id="sidebar-action-btn" class="btn btn-primary btn-block">Nộp bài</button>
+            <button type="button" id="sidebar-review-btn" class="btn btn-secondary btn-block" hidden>Đổi cấu hình đề</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- FIXED MOBILE BOTTOM BAR (<= 959px) -->
+    <div id="mobile-bottom-bar" class="mobile-bottom-bar" role="region" aria-label="Thanh thao tác nhanh trên điện thoại">
+      <button type="button" id="mobile-nav-btn" class="btn btn-secondary mobile-nav-btn" aria-expanded="false" aria-controls="nav-column">Câu hỏi (0/28)</button>
+      <button type="button" id="mobile-action-btn" class="btn btn-primary mobile-action-btn">Nộp bài</button>
+    </div>
+  </div>
+
+  <!-- CROSS-BROWSER SUBMIT CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal-overlay" hidden>
+    <div id="confirm-modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
+      <div class="modal-card-head">
+        <h2 id="confirm-dialog-title" class="dialog-title">Xác nhận nộp bài?</h2>
+        <button type="button" id="close-confirm-x-btn" class="modal-x-btn" aria-label="Hủy và đóng hộp thoại">✕</button>
+      </div>
+      <p class="dialog-desc" id="confirm-dialog-desc"></p>
+      <ul class="dialog-stats" id="confirm-dialog-stats"></ul>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-submit-btn" class="btn btn-secondary">Hủy nộp (Làm tiếp)</button>
+        <button type="button" id="confirm-submit-btn" class="btn btn-primary">Xác nhận nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// Ngân hàng câu hỏi Giáo dục Kinh tế và Pháp luật 10 – Cuối kì 1 (2026–2027)
+// Phần I: 30 câu ABCD (chia 5 chủ đề) + Phần II: 8 câu Đúng/Sai (32 ý) + Phụ lục 3 câu Tự luận tham khảo
+window.GDKTPL_BANK = {
+  titleLines: [
+    'ĐỀ CƯƠNG ÔN GDKTPL CUỐI KÌ 1 NĂM HỌC 2026–2027',
+    'MÔN: GIÁO DỤC KINH TẾ VÀ PHÁP LUẬT – KHỐI 10'
+  ],
+
+  part1: [
+    {
+      id: 'gd-p1-s0',
+      heading: 'Các hoạt động kinh tế & Chủ thể nền kinh tế',
+      questions: [
+        {
+          id: 'p1-q1', sectionHeading: 'Hoạt động & Chủ thể kinh tế', origNum: 1,
+          textHtml: 'Phân phối - trao đổi là hoạt động có vai trò',
+          options: [
+            'giải quyết lợi ích kinh tế của chủ doanh nghiệp.',
+            'là cầu nối sản xuất với tiêu dùng.',
+            'phân bổ nguồn lực cho sản xuất kinh doanh.',
+            'là động lực kích thích người lao động.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Hoạt động phân phối - trao đổi đóng vai trò trung gian, cầu nối giữa sản xuất và tiêu dùng.'
+        },
+        {
+          id: 'p1-q2', sectionHeading: 'Hoạt động & Chủ thể kinh tế', origNum: 2,
+          textHtml: 'Trong các hoạt động kinh tế, hoạt động nào đóng vai trò trung gian, kết nối người sản xuất với người tiêu dùng?',
+          options: [
+            'Hoạt động vận chuyển - tiêu dùng.',
+            'Hoạt động phân phối - trao đổi.',
+            'Hoạt động sản xuất - vận chuyển.',
+            'Hoạt động sản xuất - tiêu thụ.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Đúng định nghĩa vai trò của hoạt động phân phối - trao đổi trong nền kinh tế.'
+        },
+        {
+          id: 'p1-q3', sectionHeading: 'Hoạt động & Chủ thể kinh tế', origNum: 3,
+          textHtml: 'Một nền kinh tế bao gồm các hoạt động cơ bản nào?',
+          options: [
+            'Sản xuất, phân phối - trao đổi, tiêu dùng.',
+            'Sản xuất, kinh doanh, trao đổi, thu nhập.',
+            'Sản xuất, kinh doanh, tiêu dùng, thu nhập.',
+            'Sản xuất, kinh doanh, trao đổi, cạnh tranh.'
+          ],
+          acceptedIndices: [0],
+          explanation: 'Các hoạt động cơ bản của nền kinh tế gồm: sản xuất, phân phối - trao đổi và tiêu dùng.'
+        },
+        {
+          id: 'p1-q4', sectionHeading: 'Hoạt động & Chủ thể kinh tế', origNum: 4,
+          textHtml: 'Trong nền kinh tế, việc tiến hành phân chia kết quả sản xuất cho tiêu dùng được gọi là',
+          options: [
+            'sản xuất của cải vật chất.',
+            'phân phối cho sản xuất.',
+            'phân phối cho tiêu dùng.',
+            'tiêu dùng cho sản xuất.'
+          ],
+          acceptedIndices: [2],
+          explanation: 'Phân phối gồm hai mặt: phân phối cho sản xuất và phân phối cho tiêu dùng.'
+        },
+        {
+          id: 'p1-q5', sectionHeading: 'Hoạt động & Chủ thể kinh tế', origNum: 5,
+          textHtml: 'Chủ thể sản xuất là những người',
+          options: [
+            'phân phối hàng hóa, dịch vụ.',
+            'hỗ trợ sản xuất hàng hóa, dịch vụ.',
+            'trao đổi hàng hóa, dịch vụ.',
+            'sản xuất ra hàng hóa, dịch vụ.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Chủ thể sản xuất trực tiếp tạo ra và cung cấp hàng hóa, dịch vụ đáp ứng nhu cầu xã hội.'
+        },
+        {
+          id: 'p1-q6', sectionHeading: 'Hoạt động & Chủ thể kinh tế', origNum: 6,
+          textHtml: 'Trong nền kinh tế, chủ thể nào đóng vai trò là cầu nối giữa chủ thể sản xuất và chủ thể tiêu dùng?',
+          options: [
+            'Chủ thể trung gian.',
+            'Nhà đầu tư chứng khoán.',
+            'Chủ thể doanh nghiệp.',
+            'Chủ thể nhà nước.'
+          ],
+          acceptedIndices: [0],
+          explanation: 'Chủ thể trung gian giúp kết nối quan hệ mua - bán giữa người sản xuất và người tiêu dùng.'
+        }
+      ]
+    },
+    {
+      id: 'gd-p1-s1',
+      heading: 'Thị trường & Cơ chế thị trường',
+      questions: [
+        {
+          id: 'p1-q7', sectionHeading: 'Thị trường & Cơ chế thị trường', origNum: 7,
+          textHtml: 'Hành vi chủ thể kinh tế nào dưới đây <b>không đúng</b> khi tham gia vào thị trường?',
+          options: [
+            'Doanh nghiệp bán lẻ X tăng giá các mặt hàng khi chi phí vận chuyển tăng cao.',
+            'Giá rau ở chợ M tăng đột biến do rau khan hiếm, nhập về ít.',
+            'Công ti H giảm giá mua thanh long do đối tác ngừng hợp đồng thu mua.',
+            'Trạm xăng dầu B đóng cửa không bán vì giá xăng tăng lên vào ngày mai.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Đây là hành vi găm hàng chờ tăng giá, vi phạm quy định pháp luật và đạo đức kinh doanh.'
+        },
+        {
+          id: 'p1-q8', sectionHeading: 'Thị trường & Cơ chế thị trường', origNum: 8,
+          textHtml: 'Căn cứ vào tiêu chí/ đặc điểm nào để phân chia các loại thị trường như thị trường vàng, thị trường xi măng, thị trường bất động sản?',
+          options: [
+            'Phạm vi hoạt động.',
+            'Đối tượng giao dịch, mua bán.',
+            'Tính chất và cơ chế vận hành.',
+            'Vai trò của các đối tượng mua bán.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Phân loại dựa theo loại hàng hóa/dịch vụ cụ thể được mang ra trao đổi, mua bán.'
+        },
+        {
+          id: 'p1-q9', sectionHeading: 'Thị trường & Cơ chế thị trường', origNum: 9,
+          textHtml: 'Số tiền phải trả cho một hàng hoá để bù đắp những chi phí sản xuất và lưu thông hàng hoá đó được gọi là',
+          options: [
+            'giá trị sử dụng.',
+            'tiêu dùng sản phẩm.',
+            'phân phối sản phẩm.',
+            'giá cả hàng hoá.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Khái niệm giá cả hàng hóa trong cơ chế thị trường.'
+        },
+        {
+          id: 'p1-q10', sectionHeading: 'Thị trường & Cơ chế thị trường', origNum: 10,
+          textHtml: 'Xét về mặt bản chất của nền kinh tế, việc điều tiết của cơ chế thị trường được ví như',
+          options: [
+            'thượng đế.',
+            'mệnh lệnh.',
+            'ý niệm tuyệt đối.',
+            'bàn tay vô hình.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Adam Smith ví sự tự điều tiết của cơ chế thị trường thông qua các quy luật kinh tế như “bàn tay vô hình”.'
+        }
+      ]
+    },
+    {
+      id: 'gd-p1-s2',
+      heading: 'Ngân sách nhà nước & Thuế',
+      questions: [
+        {
+          id: 'p1-q11', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 11,
+          textHtml: 'Theo quy định của Luật ngân sách thì ngân sách địa phương là các khoản thu và các khoản chi ngân sách nhà nước thuộc nhiệm vụ chi của cấp',
+          options: [
+            'nhà nước.',
+            'địa phương.',
+            'địa phương.',
+            'trung ương.'
+          ],
+          acceptedIndices: [1, 2],
+          explanation: 'Đáp án đúng là “địa phương” (trong đề gốc cả hai phương án B và C đều in trùng “địa phương”, hệ thống chấp nhận cả hai).'
+        },
+        {
+          id: 'p1-q12', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 12,
+          textHtml: 'Toàn bộ các khoản thu, chi của Nhà nước được dự toán và thực hiện trong một khoảng thời gian nhất định do cơ quan nhà nước có thẩm quyền quyết định để bảo đảm thực hiện các chức năng, nhiệm vụ của Nhà nước được gọi là',
+          options: [
+            'tài chính nhà nước.',
+            'kho bạc nhà nước.',
+            'tiền tệ nhà nước.',
+            'ngân sách nhà nước.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Đúng khái niệm ngân sách nhà nước theo Luật Ngân sách nhà nước.'
+        },
+        {
+          id: 'p1-q13', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 13,
+          textHtml: 'Nhà nước có quyền gì đối với các khoản thu, chi của ngân sách nhà nước?',
+          options: [
+            'quyền sử dụng.',
+            'quyền quyết định.',
+            'quyền sở hữu.',
+            'quyền sở hữu và quyết định.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Nhà nước là chủ thể duy nhất có quyền sở hữu và quyết định các khoản thu, chi của NSNN.'
+        },
+        {
+          id: 'p1-q14', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 14,
+          textHtml: 'Một trong những đặc điểm của ngân sách nhà nước là ngân sách nhà nước',
+          options: [
+            'phân chia cho mọi người.',
+            'ai cũng có quyền lấy.',
+            'có rất nhiều tiền bạc.',
+            'có tính pháp lý cao.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Việc tạo lập và sử dụng NSNN đều thực hiện nghiêm ngặt trên cơ sở Luật Ngân sách nhà nước.'
+        },
+        {
+          id: 'p1-q15', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 15,
+          textHtml: 'Theo quy định của Luật ngân sách, hoạt động thu, chi của ngân sách nhà nước được thực hiện theo nguyên tắc',
+          options: [
+            'không hoàn trả trực tiếp.',
+            'thu nhưng không chi.',
+            'chi nhưng không thu.',
+            'hoàn trả trực tiếp.'
+          ],
+          acceptedIndices: [0],
+          explanation: 'Người đóng thuế không được hoàn trả trực tiếp khoản tiền đã nộp mà thụ hưởng gián tiếp qua phúc lợi công cộng.'
+        },
+        {
+          id: 'p1-q16', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 16,
+          textHtml: 'Thuế là một khoản nộp ngân sách nhà nước có tính chất gì?',
+          options: [
+            'Bắt buộc.',
+            'Tự nguyện.',
+            'Không bắt buộc.',
+            'Cưỡng chế.'
+          ],
+          acceptedIndices: [0],
+          explanation: 'Thuế là khoản nộp ngân sách nhà nước mang tính bắt buộc theo quy định của pháp luật.'
+        },
+        {
+          id: 'p1-q17', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 17,
+          textHtml: 'Những người có thu nhập cao trong doanh nghiệp phải trích một khoản tiền từ phần thu nhập để nộp vào ngân sách nhà nước theo loại thuế gì?',
+          options: [
+            'Thuế giá trị gia tăng.',
+            'Thuế thu nhập cá nhân.',
+            'Thuế tiêu thụ đặc biệt.',
+            'Thuế nhập khẩu.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Thuế thu nhập cá nhân đánh trực tiếp vào thu nhập chịu thuế của cá nhân.'
+        },
+        {
+          id: 'p1-q18', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 18,
+          textHtml: 'Loại thuế điều tiết trực tiếp vào thu nhập hoặc tài sản của người nộp thuế gọi là gì?',
+          options: [
+            'Thuế giá trị gia tăng.',
+            'Thuế tiêu thụ đặc biệt.',
+            'Thuế gián thu.',
+            'Thuế trực thu.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Ở thuế trực thu, người nộp thuế đồng thời là người chịu thuế.'
+        },
+        {
+          id: 'p1-q19', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 19,
+          textHtml: 'Thuế là nguồn thu chính của',
+          options: [
+            'các hộ kinh doanh.',
+            'các doanh nghiệp.',
+            'ngân sách gia đình.',
+            'ngân sách nhà nước.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Thuế chiếm tỷ trọng lớn nhất và là nguồn thu chủ yếu của ngân sách nhà nước.'
+        },
+        {
+          id: 'p1-q20', sectionHeading: 'Ngân sách nhà nước & Thuế', origNum: 20,
+          textHtml: 'Loại thuế nào dưới mà người chịu thuế và người nộp thuế không cùng là một?',
+          options: [
+            'Thuế trực thu.',
+            'Thuế gián thu.',
+            'Thuế giá trị gia tăng.',
+            'Thuế sử dụng đất.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Định nghĩa trực tiếp của thuế gián thu (Thuế GTGT chỉ là một loại cụ thể thuộc nhóm thuế gián thu).'
+        }
+      ]
+    },
+    {
+      id: 'gd-p1-s3',
+      heading: 'Mô hình sản xuất kinh doanh',
+      questions: [
+        {
+          id: 'p1-q21', sectionHeading: 'Mô hình sản xuất kinh doanh', origNum: 21,
+          textHtml: 'Một trong những ưu điểm của mô hình hộ sản xuất kinh doanh là',
+          options: [
+            'vốn đầu tư lớn.',
+            'có nhiều công ty con.',
+            'huy động nhiều lao động.',
+            'quản lý gọn nhẹ.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Hộ sản xuất kinh doanh có quy mô nhỏ, cơ cấu đơn giản nên dễ quản lý, linh hoạt.'
+        },
+        {
+          id: 'p1-q22', sectionHeading: 'Mô hình sản xuất kinh doanh', origNum: 22,
+          textHtml: 'Doanh nghiệp do một cá nhân làm chủ và tự chịu trách nhiệm bằng toàn bộ tài sản của mình về mọi hoạt động của doanh nghiệp là nội dung của khái niệm doanh nghiệp nào dưới đây?',
+          options: [
+            'Doanh nghiệp tư nhân.',
+            'Công ty hợp danh.',
+            'Liên minh hợp tác xã.',
+            'Công ty cổ phần.'
+          ],
+          acceptedIndices: [0],
+          explanation: 'Đúng định nghĩa doanh nghiệp tư nhân theo Luật Doanh nghiệp.'
+        },
+        {
+          id: 'p1-q23', sectionHeading: 'Mô hình sản xuất kinh doanh', origNum: 23,
+          textHtml: 'Một trong những đặc điểm của doanh nghiệp là có tính',
+          options: [
+            'tổ chức.',
+            'phi lợi nhuận.',
+            'tính nhân đạo.',
+            'tự phát.'
+          ],
+          acceptedIndices: [0],
+          explanation: 'Ba đặc điểm của doanh nghiệp: có tính kinh doanh, có tính hợp pháp và có tính tổ chức.'
+        },
+        {
+          id: 'p1-q24', sectionHeading: 'Mô hình sản xuất kinh doanh', origNum: 24,
+          textHtml: 'Về thành viên, công ty hợp danh có ít nhất mấy chủ sở hữu?',
+          options: [
+            'bốn.',
+            'hai.',
+            'ba.',
+            'một.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Công ty hợp danh phải có ít nhất 02 thành viên là chủ sở hữu chung (thành viên hợp danh).'
+        },
+        {
+          id: 'p1-q25', sectionHeading: 'Mô hình sản xuất kinh doanh', origNum: 25,
+          textHtml: 'Mô hình kinh tế hợp tác xã được thành lập dựa trên nguyên tắc cơ bản nào dưới đây?',
+          options: [
+            'Cưỡng chế.',
+            'Tự nguyện.',
+            'Bắt buộc.',
+            'Độc lập.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Hợp tác xã là tổ chức kinh tế tập thể do các thành viên tự nguyện thành lập và hợp tác tương trợ lẫn nhau.'
+        }
+      ]
+    },
+    {
+      id: 'gd-p1-s4',
+      heading: 'Tín dụng & Dịch vụ tín dụng',
+      questions: [
+        {
+          id: 'p1-q26', sectionHeading: 'Tín dụng & Dịch vụ tín dụng', origNum: 26,
+          textHtml: 'Một trong những đặc điểm của tín dụng là',
+          options: [
+            'tính vĩnh viễn.',
+            'tính bắt buộc.',
+            'tính phổ biến.',
+            'dựa trên sự tin tưởng.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Ba đặc điểm của tín dụng: dựa trên sự tin tưởng, có tính tạm thời, có tính hoàn trả cả gốc lẫn lãi.'
+        },
+        {
+          id: 'p1-q27', sectionHeading: 'Tín dụng & Dịch vụ tín dụng', origNum: 27,
+          textHtml: 'Nội dung nào dưới đây phản ánh tính tạm thời của việc sử dụng dịch vụ tín dụng?',
+          options: [
+            'Nhường quyền sử dụng tạm thời một lượng vốn trong thời gian vô hạn.',
+            'Nhường quyền sử dụng tạm thời một lượng vốn trong thời gian nhất định.',
+            'Tặng một lượng vốn cá nhân cho người khác.',
+            'Chuyển giao hoàn toàn quyền sử dụng một lượng vốn.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Người cho vay chỉ chuyển giao quyền sử dụng vốn trong một thời hạn nhất định, không chuyển quyền sở hữu.'
+        },
+        {
+          id: 'p1-q28', sectionHeading: 'Tín dụng & Dịch vụ tín dụng', origNum: 28,
+          textHtml: 'Tín dụng là khái niệm thể hiện quan hệ kinh tế giữa chủ thể sở hữu (người cho vay) và chủ thể sử dụng nguồn vốn nhàn rỗi (người vay), theo nguyên tắc hoàn trả có kỳ hạn',
+          options: [
+            'nguyên phần gốc ban đầu.',
+            'nguyên phần lãi phải trả.',
+            'đủ số vốn ban đầu.',
+            'cả vốn gốc và lãi.'
+          ],
+          acceptedIndices: [3],
+          explanation: 'Khi đến hạn, người vay phải hoàn trả đầy đủ cả vốn gốc ban đầu và phần tiền lãi theo thỏa thuận.'
+        },
+        {
+          id: 'p1-q29', sectionHeading: 'Tín dụng & Dịch vụ tín dụng', origNum: 29,
+          textHtml: 'Nội dung nào dưới đây <b>không</b> phản ánh vai trò của tín dụng?',
+          options: [
+            'Là công cụ điều tiết kinh tế xã hội.',
+            'Hạn chế bớt tiêu dùng.',
+            'Nâng cao hiệu quả sử dụng vốn.',
+            'Thúc đẩy sản xuất, lưu thông.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Tín dụng góp phần thúc đẩy sản xuất, lưu thông và kích thích tiêu dùng, không làm hạn chế tiêu dùng.'
+        },
+        {
+          id: 'p1-q30', sectionHeading: 'Tín dụng & Dịch vụ tín dụng', origNum: 30,
+          textHtml: 'Một trong những vai trò của tín dụng là',
+          options: [
+            'bần cùng hóa người đi vay nợ.',
+            'tăng lượng vốn đầu tư sản xuất.',
+            'kiềm chế việc làm trái pháp luật.',
+            'tư bản hóa chủ thể cho vay nợ.'
+          ],
+          acceptedIndices: [1],
+          explanation: 'Tín dụng tập trung các nguồn vốn nhàn rỗi để bổ sung, tăng vốn đầu tư cho sản xuất kinh doanh.'
+        }
+      ]
+    }
+  ],
+
+  part2: [
+    {
+      id: 'p2-q1',
+      origNum: 1,
+      topic: 'Chi NSNN cho giáo dục – đào tạo',
+      paragraphs: [
+        'Theo thông tin từ Bộ Tài chính, giáo dục nghề nghiệp thuộc hệ thống giáo dục quốc dân. Hằng năm, ngân sách nhà nước luôn ưu tiên bố trí kinh phí cho giáo dục, đào tạo và dạy nghề bảo đảm tỷ lệ theo Nghị quyết 29-NQ/TW nhằm đáp ứng yêu cầu công nghiệp hóa, hiện đại hóa và hội nhập quốc tế. Năm 2019 và năm 2020, mức chi thường xuyên của ngân sách nhà nước cho lĩnh vực này đều đạt 24,49% tổng chi thường xuyên ngân sách nhà nước (bao gồm cả ngân sách trung ương và ngân sách địa phương).'
+      ],
+      statements: [
+        {
+          id: 'p2-q1-a',
+          text: 'Nhà nước chi ngân sách cho giáo dục nghề nghiệp là không hợp lý.',
+          isTrue: false,
+          explanation: 'Giáo dục nghề nghiệp là bộ phận của hệ thống giáo dục quốc dân; ưu tiên chi ngân sách là hợp lý để đáp ứng yêu cầu CNH - HĐH và hội nhập.'
+        },
+        {
+          id: 'p2-q1-b',
+          text: 'Ngân sách nhà nước góp phần đẩy nhanh quá trình hội nhập quốc tế.',
+          isTrue: true,
+          explanation: 'Đầu tư ngân sách cho giáo dục - đào tạo giúp nâng cao chất lượng nhân lực, thúc đẩy hội nhập quốc tế.'
+        },
+        {
+          id: 'p2-q1-c',
+          text: 'Việc chi ngân sách cho giáo dục chiếm gần 25% tổng chi ngân sách là vi phạm Luật ngân sách nhà nước.',
+          isTrue: false,
+          explanation: 'Tỷ lệ 24,49% tính trên tổng chi thường xuyên (không phải tổng chi NSNN) và hoàn toàn phù hợp quy định, không vi phạm.'
+        },
+        {
+          id: 'p2-q1-d',
+          text: 'Việc chi phát triển giáo dục từ nguồn ngân sách nhà nước là biểu hiện của nguyên tắc không hoàn trả trực tiếp từ việc thu ngân sách của nhân dân.',
+          isTrue: true,
+          explanation: 'Người nộp thuế không nhận hoàn trả trực tiếp mà thụ hưởng gián tiếp qua dịch vụ công như giáo dục.'
+        }
+      ]
+    },
+    {
+      id: 'p2-q2',
+      origNum: 2,
+      topic: 'Chính sách giảm nghèo bền vững',
+      paragraphs: [
+        'Thực hiện Nghị quyết của Quốc hội về mục tiêu giảm nghèo bền vững, tỉnh A triển khai nhiều chính sách hỗ trợ như: hỗ trợ khám chữa bệnh cho hộ nghèo, nâng mức hỗ trợ bảo hiểm y tế cho hộ cận nghèo, hỗ trợ học sinh có hoàn cảnh khó khăn và cho vay vốn tín dụng ưu đãi, qua đó góp phần tạo việc làm và cải thiện đời sống cho người thu nhập thấp.'
+      ],
+      statements: [
+        {
+          id: 'p2-q2-a',
+          text: 'Ngân sách nhà nước đã thể hiện vai trò là công cụ để nhà nước định hướng phát triển các vùng kinh tế.',
+          isTrue: false,
+          explanation: 'Các chính sách trong tình huống thể hiện vai trò đảm bảo an sinh và công bằng xã hội, không đề cập định hướng vùng kinh tế.'
+        },
+        {
+          id: 'p2-q2-b',
+          text: 'Việc ngân sách nhà nước hỗ trợ thực hiện chính sách khám chữa bệnh, hỗ trợ bảo hiểm là thực hiện vai trò là công cụ đảm bảo an sinh xã hội của ngân sách nhà nước.',
+          isTrue: true,
+          explanation: 'Hỗ trợ y tế, bảo hiểm cho người khó khăn thể hiện rõ vai trò đảm bảo an sinh xã hội của NSNN.'
+        },
+        {
+          id: 'p2-q2-c',
+          text: 'Việc thực hiện các chính sách giảm nghèo, khám chữa bệnh cho người khó khăn là biểu hiện của nguyên tắc hoàn trả trực tiếp từ việc thu ngân sách.',
+          isTrue: false,
+          explanation: 'Thu - chi NSNN thực hiện theo nguyên tắc KHÔNG hoàn trả trực tiếp.'
+        },
+        {
+          id: 'p2-q2-d',
+          text: 'Theo Nghị quyết nêu trên thì mọi công dân đều được hỗ trợ từ ngân sách nhà nước để thực hiện mục tiêu giảm nghèo bền vững.',
+          isTrue: false,
+          explanation: 'Chính sách chỉ hỗ trợ đúng nhóm đối tượng thụ hưởng theo quy định, không áp dụng đại trà cho mọi công dân.'
+        }
+      ]
+    },
+    {
+      id: 'p2-q3',
+      origNum: 3,
+      topic: 'Thuế đối với hàng hóa, dịch vụ xa xỉ',
+      paragraphs: [
+        'Nhà nước áp dụng mức thuế suất rất cao đối với một số mặt hàng và dịch vụ mang tính chất xa xỉ, không thực sự thiết yếu cho đời sống hằng ngày nhằm điều tiết sản xuất và định hướng tiêu dùng trong xã hội.'
+      ],
+      statements: [
+        {
+          id: 'p2-q3-a',
+          text: 'Thuế đánh vào các hàng hóa, dịch vụ có đặc điểm xa xỉ, không thiết yếu như trên được gọi là thuế tiêu thụ đặc biệt.',
+          isTrue: true,
+          explanation: 'Các hàng hóa, dịch vụ xa xỉ hoặc cần hạn chế tiêu dùng thuộc đối tượng chịu thuế tiêu thụ đặc biệt.'
+        },
+        {
+          id: 'p2-q3-b',
+          text: 'Việc đánh thuế rất cao những mặt hàng trên nhằm mục đích chủ yếu là tăng thu cho ngân sách nhà nước.',
+          isTrue: false,
+          explanation: 'Mục đích chủ yếu là điều tiết sản xuất, định hướng và hạn chế tiêu dùng các mặt hàng không khuyến khích.'
+        },
+        {
+          id: 'p2-q3-c',
+          text: 'Việc Nhà nước đánh thuế suất cao đối với các mặt hàng xa xỉ, không thiết yếu góp phần định hướng tiêu dùng và hạn chế việc sử dụng những hàng hóa, dịch vụ không được khuyến khích.',
+          isTrue: true,
+          explanation: 'Thuế suất cao làm tăng giá bán, từ đó hạn chế tiêu dùng các mặt hàng không khuyến khích.'
+        },
+        {
+          id: 'p2-q3-d',
+          text: 'Việc đánh thuế cao thể hiện vai trò và chức năng của Nhà nước trong việc quản lý vĩ mô nền kinh tế.',
+          isTrue: true,
+          explanation: 'Sử dụng công cụ thuế để điều tiết thị trường và tiêu dùng thể hiện vai trò quản lý vĩ mô của Nhà nước.'
+        }
+      ]
+    },
+    {
+      id: 'p2-q4',
+      origNum: 4,
+      topic: 'Nghĩa vụ thuế của doanh nghiệp khai thác khoáng sản',
+      paragraphs: [
+        'Doanh nghiệp A và B được cấp phép khai thác khoáng sản, vừa cung ứng trong nước vừa xuất khẩu khoáng sản thô sang một số thị trường nước ngoài. Trong quá trình hoạt động, đơn vị luôn tuân thủ quy định bảo vệ môi trường, kê khai thuế đầy đủ với cơ quan chức năng và tiếp cận nguồn vốn hỗ trợ doanh nghiệp nhỏ và vừa để mở rộng sản xuất.'
+      ],
+      statements: [
+        {
+          id: 'p2-q4-a',
+          text: 'Doanh nghiệp A và B phải nộp phí bảo vệ môi trường.',
+          isTrue: true,
+          explanation: 'Hoạt động khai thác khoáng sản tác động đến môi trường nên bắt buộc phải nộp phí bảo vệ môi trường.'
+        },
+        {
+          id: 'p2-q4-b',
+          text: 'Vì có hoạt động xuất khẩu nên doanh nghiệp phải nộp thuế xuất khẩu.',
+          isTrue: true,
+          explanation: 'Doanh nghiệp xuất khẩu khoáng sản thô ra nước ngoài phải thực hiện nghĩa vụ nộp thuế xuất khẩu.'
+        },
+        {
+          id: 'p2-q4-c',
+          text: 'Doanh nghiệp A và B thực hiện nghĩa vụ kê khai thuế với cơ quan chức năng là biểu hiện của trách nhiệm chấp hành pháp luật về thuế của người nộp thuế.',
+          isTrue: true,
+          explanation: 'Kê khai thuế đầy đủ, trung thực là nghĩa vụ cơ bản thể hiện trách nhiệm pháp lý về thuế.'
+        },
+        {
+          id: 'p2-q4-d',
+          text: 'Việc doanh nghiệp A và B thực hiện nghĩa vụ nộp thuế góp phần tạo nguồn thu cho ngân sách nhà nước để thực hiện các nhiệm vụ phát triển kinh tế – xã hội.',
+          isTrue: true,
+          explanation: 'Thuế là nguồn thu chủ yếu của NSNN để thực hiện các nhiệm vụ kinh tế - xã hội.'
+        }
+      ]
+    },
+    {
+      id: 'p2-q5',
+      origNum: 5,
+      topic: 'Mô hình hợp tác xã và liên hiệp hợp tác xã',
+      paragraphs: [
+        'Trên địa bàn tỉnh Bình Thuận phát triển mô hình kinh tế hợp tác xã và liên hiệp hợp tác xã với khoảng 180 hợp tác xã được hình thành tự nguyện, quy tụ hơn 47.800 thành viên. Các hợp tác xã vừa mang tính kinh tế vừa mang tính xã hội, bên cạnh việc cùng sản xuất kinh doanh tạo thu nhập còn giải quyết việc làm, giảm thất nghiệp và hỗ trợ các cá nhân nhỏ lẻ cùng phát triển.'
+      ],
+      statements: [
+        {
+          id: 'p2-q5-a',
+          text: 'Hợp tác xã và liên hiệp hợp tác xã là hai mô hình kinh tế độc lập với nhau.',
+          isTrue: false,
+          explanation: 'Cả hai cùng thuộc mô hình kinh tế tập thể; liên hiệp HTX được hình thành từ sự liên kết của các HTX thành viên nên không tách rời độc lập.'
+        },
+        {
+          id: 'p2-q5-b',
+          text: 'Nếu như hợp tác xã được hình thành một cách tự nguyện thì liên hiệp hợp tác xã thành lập mang tính bắt buộc.',
+          isTrue: false,
+          explanation: 'Cả hợp tác xã và liên hiệp hợp tác xã đều thành lập dựa trên nguyên tắc tự nguyện.'
+        },
+        {
+          id: 'p2-q5-c',
+          text: 'Tạo việc làm và mang lại thu nhập là thể hiện vai trò của hoạt động sản xuất, kinh doanh.',
+          isTrue: true,
+          explanation: 'Tạo việc làm, mang lại thu nhập và nâng cao đời sống cho thành viên là vai trò cơ bản của sản xuất kinh doanh.'
+        },
+        {
+          id: 'p2-q5-d',
+          text: 'Liên hiệp hợp tác xã có thể chuyển đổi thành công ty cổ phần khi có đủ điều kiện.',
+          isTrue: false,
+          explanation: 'Theo quy định pháp luật hiện hành, hợp tác xã và liên hiệp hợp tác xã là tổ chức kinh tế tập thể, không chuyển đổi trực tiếp thành công ty cổ phần.'
+        }
+      ]
+    },
+    {
+      id: 'p2-q6',
+      origNum: 6,
+      topic: 'Mô hình doanh nghiệp tư nhân',
+      paragraphs: [
+        'Công ty bánh kẹo DH do một mình anh A làm chủ và tự chịu trách nhiệm bằng toàn bộ tài sản của mình về mọi hoạt động của doanh nghiệp. Với dây chuyền máy móc hiện đại và lao động tay nghề cao, đơn vị tạo ra nhiều sản phẩm bánh kẹo được ưa chuộng, đồng thời cung ứng nguyên vật liệu cho các cơ sở cùng ngành, tạo việc làm ổn định và đóng góp cho tăng trưởng kinh tế địa phương.'
+      ],
+      statements: [
+        {
+          id: 'p2-q6-a',
+          text: 'Công ty bánh kẹo DH là mô hình doanh nghiệp tư nhân.',
+          isTrue: true,
+          explanation: 'Do một cá nhân làm chủ và tự chịu trách nhiệm bằng toàn bộ tài sản của mình là đặc trưng của doanh nghiệp tư nhân.'
+        },
+        {
+          id: 'p2-q6-b',
+          text: 'Tạo việc làm và đóng góp cho sự phát triển của địa phương là thể hiện vai trò của hoạt động sản xuất kinh doanh.',
+          isTrue: true,
+          explanation: 'Tạo việc làm ổn định và đóng góp tăng trưởng kinh tế địa phương thể hiện đúng vai trò của sản xuất kinh doanh.'
+        },
+        {
+          id: 'p2-q6-c',
+          text: 'Công ty DH vừa là chủ thể sản xuất vừa là chủ thể trung gian trong nền kinh tế.',
+          isTrue: false,
+          explanation: 'Trực tiếp sản xuất bánh kẹo và cung ứng nguyên vật liệu đều thuộc chức năng của chủ thể sản xuất, không phải chủ thể trung gian môi giới.'
+        },
+        {
+          id: 'p2-q6-d',
+          text: 'Để mở rộng quy mô sản xuất kinh doanh công ty có thể phát hành trái phiếu doanh nghiệp để huy động vốn.',
+          isTrue: false,
+          explanation: 'Theo Luật Doanh nghiệp, doanh nghiệp tư nhân không được phát hành bất kỳ loại chứng khoán nào (kể cả trái phiếu).'
+        }
+      ]
+    },
+    {
+      id: 'p2-q7',
+      origNum: 7,
+      topic: 'Hoạt động cho vay tín dụng ngân hàng',
+      paragraphs: [
+        'Ngân hàng A triển khai gói vay vốn hơn 1.000 tỉ đồng cho các doanh nghiệp và cá nhân trên địa bàn tỉnh K với thời hạn vay ưu đãi đến 15 năm, lãi suất 7,5%/năm. Bên vay cam kết sử dụng vốn đúng quy định pháp luật, hoàn trả đủ vốn gốc và lãi đúng kỳ hạn dựa trên tài sản bảo đảm và uy tín để phục vụ tiêu dùng cũng như sản xuất kinh doanh.'
+      ],
+      statements: [
+        {
+          id: 'p2-q7-a',
+          text: 'Việc yêu cầu các doanh nghiệp phải trả đúng hạn thể hiện vai trò của tín dụng trong việc hoàn trả cả gốc và lãi.',
+          isTrue: false,
+          explanation: 'Hoàn trả có kỳ hạn cả gốc và lãi là ĐẶC ĐIỂM (nguyên tắc) của tín dụng, không phải vai trò của tín dụng.'
+        },
+        {
+          id: 'p2-q7-b',
+          text: 'Ngoài việc trả tiền gốc và lãi theo thỏa thuận, các doanh nghiệp phải đóng một khoản thuế trên số tiền vay từ ngân hàng A.',
+          isTrue: false,
+          explanation: 'Người vay có nghĩa vụ hoàn trả gốc và lãi theo hợp đồng tín dụng, không phải nộp thuế trên số tiền gốc đi vay.'
+        },
+        {
+          id: 'p2-q7-c',
+          text: 'Quan hệ giữa ngân hàng A với các doanh nghiệp và cá nhân vay vốn vừa là quan hệ tín dụng vừa là quan hệ giữa các chủ thể sản xuất kinh doanh.',
+          isTrue: false,
+          explanation: 'Cá nhân vay phục vụ đời sống là chủ thể tiêu dùng, còn ngân hàng là tổ chức trung gian tài chính/tín dụng.'
+        },
+        {
+          id: 'p2-q7-d',
+          text: 'Quan hệ tín dụng giữa ngân hàng và doanh nghiệp sẽ kết thúc khi người vay hoàn trả đủ cả tiền gốc và lãi theo thỏa thuận.',
+          isTrue: true,
+          explanation: 'Khi người vay hoàn trả đầy đủ gốc và lãi đúng thỏa thuận thì nghĩa vụ trả nợ chấm dứt, quan hệ tín dụng kết thúc.'
+        }
+      ]
+    },
+    {
+      id: 'p2-q8',
+      origNum: 8,
+      topic: 'Chính sách tín dụng ưu đãi đối với học sinh, sinh viên',
+      paragraphs: [
+        'Chính sách tín dụng ưu đãi của Chính phủ dành cho học sinh, sinh viên có hoàn cảnh khó khăn đã giúp nhiều em có kinh phí trang trải học tập, hoàn thành khóa học, tìm kiếm việc làm để phát triển bản thân và có thu nhập thực hiện nghĩa vụ hoàn trả vốn vay cho ngân hàng.'
+      ],
+      statements: [
+        {
+          id: 'p2-q8-a',
+          text: 'Nhiều sinh viên có hoàn cảnh khó khăn được tiếp tục học tập là thể hiện vai trò của tín dụng.',
+          isTrue: true,
+          explanation: 'Giúp sinh viên có kinh phí tiếp tục học tập, nâng cao cơ hội nghề nghiệp thể hiện rõ vai trò tích cực của tín dụng.'
+        },
+        {
+          id: 'p2-q8-b',
+          text: 'Vì đây là nguồn vốn chính phủ, nên các sinh viên không phải hoàn trả lại số tiền gốc và lãi cho ngân hàng.',
+          isTrue: false,
+          explanation: 'Dù là vốn vay ưu đãi chính sách, đây vẫn là quan hệ tín dụng nên người vay vẫn phải hoàn trả cả gốc và lãi khi đến hạn.'
+        },
+        {
+          id: 'p2-q8-c',
+          text: 'Việc sinh viên được tiếp cận nguồn vốn vay của chính phủ là thể hiện vai trò của ngân sách nhà nước.',
+          isTrue: true,
+          explanation: 'Nguồn vốn tín dụng chính sách có sự bảo đảm, hỗ trợ từ NSNN nhằm thực hiện công bằng xã hội và phát triển giáo dục.'
+        },
+        {
+          id: 'p2-q8-d',
+          text: 'Quan hệ giữa ngân hàng với sinh viên vay vốn không phải là quan hệ tín dụng mà là sự hỗ trợ chi phí học tập.',
+          isTrue: false,
+          explanation: 'Đây vẫn là quan hệ tín dụng (tín dụng nhà nước ưu đãi) vì có đủ 3 đặc điểm: tin tưởng, tạm thời và hoàn trả gốc + lãi.'
+        }
+      ]
+    }
+  ],
+  essayReference: [
+    {
+      title: 'Câu 1: Vì sao sản xuất kinh doanh có vai trò quan trọng đối với sự phát triển kinh tế và đời sống xã hội?',
+      sections: [
+        {
+          heading: 'Hướng dẫn trả lời:',
+          bullets: [
+            'Tạo ra sản phẩm hàng hóa, dịch vụ đáp ứng nhu cầu xã hội: Hoạt động cơ bản tạo ra của cải vật chất và dịch vụ, duy trì và nâng cao chất lượng đời sống vật chất, tinh thần.',
+            'Giải quyết việc làm và tạo thu nhập cho người lao động: Giảm tỷ lệ thất nghiệp, mang lại thu nhập ổn định để nâng cao mức sống và đảm bảo an sinh xã hội.',
+            'Đem lại lợi nhuận cho chủ thể kinh doanh và đóng góp vào ngân sách nhà nước: Thông qua nghĩa vụ nộp thuế, phí giúp Nhà nước có nguồn lực đầu tư hạ tầng, y tế, giáo dục, quốc phòng – an ninh.',
+            'Thúc đẩy tăng trưởng và phát triển kinh tế bền vững: Phát triển lực lượng sản xuất, ứng dụng khoa học – công nghệ, mở rộng giao thương và hội nhập quốc tế.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'Câu 2: Phân tích tình huống Công ty D (lĩnh vực xây dựng)',
+      context: 'Công ty D dùng giấy chứng nhận quyền sử dụng đất và tài sản gắn liền trên diện tích 10.000 m² để thế chấp vay vốn ngân hàng; đồng thời hoàn thiện hồ sơ hưởng chính sách ngân sách nhà nước hỗ trợ lãi suất cho doanh nghiệp nhỏ và vừa, và được đối tác đồng ý bán hàng mua chịu nhờ giữ chữ tín.',
+      ask: 'Yêu cầu: Kể tên các loại hình dịch vụ tín dụng và nêu trách nhiệm của Công ty D khi sử dụng dịch vụ tín dụng.',
+      sections: [
+        {
+          heading: '1. Các loại hình dịch vụ tín dụng trong tình huống:',
+          bullets: [
+            'Tín dụng ngân hàng (cho vay thế chấp): Công ty D thế chấp quyền sử dụng đất và tài sản gắn liền với đất để vay vốn ngân hàng.',
+            'Tín dụng nhà nước: Chính phủ dùng ngân sách hỗ trợ lãi suất cho doanh nghiệp nhỏ và vừa, Công ty D hoàn thiện hồ sơ và được giải ngân.',
+            'Tín dụng thương mại: Các đối tác hỗ trợ bán hàng mua chịu cho Công ty D để tạo điều kiện về nguồn vốn.'
+          ]
+        },
+        {
+          heading: '2. Trách nhiệm của Công ty D:',
+          bullets: [
+            'Sử dụng vốn vay và hàng mua chịu đúng mục đích, hiệu quả vào mở rộng sản xuất và thi công hợp đồng.',
+            'Hoàn trả đầy đủ, đúng hạn cả vốn gốc, tiền lãi cho ngân hàng/Nhà nước và tiền hàng mua chịu cho đối tác.',
+            'Tuân thủ quy định pháp luật và các điều khoản đã cam kết trong hợp đồng tín dụng.',
+            'Trung thực, minh bạch hồ sơ tài chính – tài sản thế chấp và giữ vững chữ tín trong kinh doanh.'
+          ]
+        }
+      ]
+    },
+    {
+      title: 'Câu 3: Phân tích tình huống Doanh nghiệp A (nuôi trồng thủy sản)',
+      context: 'Doanh nghiệp A thỏa thuận với Doanh nghiệp B mua chịu mỗi tháng 10.000 bao cám trong 1 năm có kèm điều kiện lãi, phí; đồng thời nhờ thanh toán đúng hạn nên được ngân hàng cho tiếp cận nguồn vốn vay ưu đãi lĩnh vực thủy sản có sự hỗ trợ lãi suất của Chính phủ.',
+      ask: 'Yêu cầu: Kể tên các loại hình dịch vụ tín dụng và nêu trách nhiệm của Doanh nghiệp A khi sử dụng dịch vụ tín dụng.',
+      sections: [
+        {
+          heading: '1. Các loại hình dịch vụ tín dụng trong tình huống:',
+          bullets: [
+            'Tín dụng thương mại: Doanh nghiệp A thỏa thuận mua chịu 10.000 bao thức ăn/tháng trong 1 năm từ Doanh nghiệp B có kèm lãi, phí.',
+            'Tín dụng ngân hàng (kết hợp chính sách tín dụng nhà nước): Được ngân hàng cho vay vốn ưu đãi phát triển thủy sản kèm hỗ trợ lãi suất của Chính phủ.'
+          ]
+        },
+        {
+          heading: '2. Trách nhiệm của Doanh nghiệp A:',
+          bullets: [
+            'Sử dụng vốn vay và lượng thức ăn mua chịu đúng mục đích mở rộng nuôi trồng thủy sản hiệu quả.',
+            'Thực hiện nghiêm túc nghĩa vụ thanh toán đúng hạn tiền hàng, lãi, phí cho Doanh nghiệp B và gốc, lãi cho ngân hàng.',
+            'Tuân thủ pháp luật về vốn vay ưu đãi và các cam kết trong hợp đồng tín dụng, hợp đồng mua bán chịu.',
+            'Kê khai trung thực phương án sản xuất, tài chính và giữ gìn uy tín kinh doanh lâu dài.'
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+  </script>
+  <script>
+/* ==========================================================================
+   LMS Kiểm tra GDKTPL 10 – Logic tạo đề ngẫu nhiên, ghim câu, đếm giờ, chấm điểm
+   ========================================================================== */
+(function (root) {
+  'use strict';
+
+  var WARN_THRESHOLD_SEC = 120;
+  var DEFAULT_CONFIG = {
+    part1Count: 24,
+    part2Count: 4,
+    durationMinutes: 30,
+    unlimitedTime: false
+  };
+  var PRESETS = {
+    standard: { part1Count: 24, part2Count: 4, durationMinutes: 30, unlimitedTime: false },
+    exam45: { part1Count: 24, part2Count: 4, durationMinutes: 45, unlimitedTime: false },
+    quick: { part1Count: 12, part2Count: 2, durationMinutes: 15, unlimitedTime: false },
+    full: { part1Count: 30, part2Count: 8, durationMinutes: 45, unlimitedTime: false }
+  };
+  var PART1_POINTS_EACH = 25; // chuẩn LMS: 24*25 + 4*100 = 600 + 400 = 1000 (10,00 điểm)
+  var PART2_POINTS_MAP = { 0: 0, 1: 10, 2: 25, 3: 50, 4: 100 };
+  var OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+  var STMT_LABELS = ['a)', 'b)', 'c)', 'd)'];
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function clampInt(val, min, max, fallback) {
+    var n = Number(val);
+    if (!Number.isFinite(n)) return fallback;
+    n = Math.round(n);
+    if (n < min) return min;
+    if (n > max) return max;
+    return n;
+  }
+
+  function formatScore(hundredths) {
+    return (hundredths / 100).toFixed(2).replace('.', ',');
+  }
+
+  function formatTime(totalSec) {
+    var sec = Math.max(0, Math.floor(totalSec));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function getBankLimits(bank) {
+    var p1Max = bank && Array.isArray(bank.part1)
+      ? bank.part1.reduce(function (sum, sec) { return sum + (Array.isArray(sec.questions) ? sec.questions.length : 0); }, 0)
+      : 0;
+    var p2Max = bank && Array.isArray(bank.part2) ? bank.part2.length : 0;
+    return { p1Max: p1Max, p2Max: p2Max };
+  }
+
+  function normalizeConfig(raw, bank) {
+    var limits = getBankLimits(bank);
+    var src = raw || {};
+    var part1Count = clampInt(src.part1Count, 0, limits.p1Max, Math.min(DEFAULT_CONFIG.part1Count, limits.p1Max));
+    var part2Count = clampInt(src.part2Count, 0, limits.p2Max, Math.min(DEFAULT_CONFIG.part2Count, limits.p2Max));
+    var durationMinutes = clampInt(src.durationMinutes, 1, 180, DEFAULT_CONFIG.durationMinutes);
+    var unlimitedTime = Boolean(src.unlimitedTime);
+    return {
+      part1Count: part1Count,
+      part2Count: part2Count,
+      durationMinutes: durationMinutes,
+      unlimitedTime: unlimitedTime,
+      totalQuestions: part1Count + part2Count
+    };
+  }
+
+  function allocatePart1Quotas(sections, count) {
+    var totalAvailable = sections.reduce(function (sum, sec) { return sum + sec.questions.length; }, 0);
+    if (count <= 0) return sections.map(function () { return 0; });
+    if (count >= totalAvailable) return sections.map(function (sec) { return sec.questions.length; });
+
+    var alloc = [];
+    var remainders = [];
+    var assigned = 0;
+
+    sections.forEach(function (sec, idx) {
+      var cap = sec.questions.length;
+      var ideal = (count * cap) / totalAvailable;
+      var base = Math.min(cap, Math.floor(ideal));
+      alloc.push(base);
+      assigned += base;
+      remainders.push({ idx: idx, rem: ideal - base, tie: Math.random(), cap: cap });
+    });
+
+    var left = count - assigned;
+    remainders.sort(function (a, b) {
+      if (Math.abs(b.rem - a.rem) > 1e-9) return b.rem - a.rem;
+      return a.tie - b.tie;
+    });
+
+    for (var i = 0; i < remainders.length && left > 0; i++) {
+      var entry = remainders[i];
+      if (alloc[entry.idx] < entry.cap) {
+        alloc[entry.idx]++;
+        left--;
+      }
+    }
+
+    return alloc;
+  }
+
+  function toScaledHundredths(rawUnits, rawMax) {
+    if (rawMax <= 0) return 0;
+    if (rawMax === 1000) return rawUnits;
+    return Math.round((rawUnits * 1000) / rawMax);
+  }
+
+  function getScaledBreakdown(config) {
+    var r1 = config.part1Count * PART1_POINTS_EACH;
+    var r2 = config.part2Count * 100;
+    var rawMax = r1 + r2;
+    return {
+      rawMax: rawMax,
+      p1Max: toScaledHundredths(r1, rawMax),
+      p2Max: toScaledHundredths(r2, rawMax),
+      p1Each: toScaledHundredths(PART1_POINTS_EACH, rawMax),
+      p2Each: toScaledHundredths(100, rawMax),
+      p2Levels: {
+        1: toScaledHundredths(10, rawMax),
+        2: toScaledHundredths(25, rawMax),
+        3: toScaledHundredths(50, rawMax),
+        4: toScaledHundredths(100, rawMax)
+      }
+    };
+  }
+
+  function generateSession(bank, rawConfig) {
+    if (!bank || !Array.isArray(bank.part1) || !Array.isArray(bank.part2)) {
+      throw new Error('Ngân hàng câu hỏi GDKTPL không hợp lệ.');
+    }
+
+    var config = normalizeConfig(rawConfig, bank);
+    if (config.totalQuestions < 1) {
+      throw new Error('Vui lòng chọn ít nhất 1 câu hỏi.');
+    }
+
+    var questions = [];
+    var displayNum = 1;
+    var ranges = {
+      1: { start: 0, end: 0, count: 0 },
+      2: { start: 0, end: 0, count: 0 }
+    };
+
+    var p1Quotas = allocatePart1Quotas(bank.part1, config.part1Count);
+    var p1Picked = [];
+    bank.part1.forEach(function (sec, idx) {
+      var qCount = p1Quotas[idx] || 0;
+      if (qCount <= 0) return;
+      shuffle(sec.questions).slice(0, qCount).forEach(function (q) {
+        p1Picked.push(q);
+      });
+    });
+
+    if (p1Picked.length > 0) {
+      ranges[1].start = displayNum;
+      p1Picked.forEach(function (q) {
+        var tagged = q.options.map(function (optText, optIdx) {
+          var pos = q.acceptedIndices.indexOf(optIdx);
+          return { text: optText, isPrimary: pos === 0, isAccepted: pos !== -1 };
+        });
+        var shuffledOpts = shuffle(tagged);
+        var primaryChoiceIndex = 0;
+        var acceptedChoiceIndices = [];
+        shuffledOpts.forEach(function (o, i) {
+          if (o.isPrimary) primaryChoiceIndex = i;
+          if (o.isAccepted) acceptedChoiceIndices.push(i);
+        });
+        acceptedChoiceIndices.sort(function (a, b) {
+          return a === primaryChoiceIndex ? -1 : b === primaryChoiceIndex ? 1 : a - b;
+        });
+
+        questions.push({
+          num: displayNum++,
+          part: 1,
+          bankId: q.id,
+          sectionHeading: q.sectionHeading,
+          textHtml: q.textHtml,
+          options: shuffledOpts.map(function (o) { return o.text; }),
+          primaryChoiceIndex: primaryChoiceIndex,
+          acceptedChoiceIndices: acceptedChoiceIndices,
+          explanation: q.explanation || ''
+        });
+      });
+      ranges[1].end = displayNum - 1;
+      ranges[1].count = p1Picked.length;
+    }
+
+    var p2Picked = config.part2Count > 0 ? shuffle(bank.part2).slice(0, config.part2Count) : [];
+    if (p2Picked.length > 0) {
+      ranges[2].start = displayNum;
+      p2Picked.forEach(function (q) {
+        var shuffledStmts = shuffle(q.statements).map(function (st, idx) {
+          return {
+            id: st.id,
+            label: STMT_LABELS[idx],
+            text: st.text,
+            isTrue: Boolean(st.isTrue),
+            explanation: st.explanation || ''
+          };
+        });
+
+        questions.push({
+          num: displayNum++,
+          part: 2,
+          bankId: q.id,
+          topic: q.topic || '',
+          paragraphs: q.paragraphs || [],
+          statements: shuffledStmts
+        });
+      });
+      ranges[2].end = displayNum - 1;
+      ranges[2].count = p2Picked.length;
+    }
+
+    return {
+      questions: questions,
+      totalQuestions: questions.length,
+      config: config,
+      ranges: ranges,
+      rawMax: ranges[1].count * PART1_POINTS_EACH + ranges[2].count * 100
+    };
+  }
+
+  function isQuestionAnsweredState(q, answer) {
+    if (q.part === 1) {
+      return typeof answer === 'number' ? 'full' : 'none';
+    }
+    if (q.part === 2) {
+      if (!answer || typeof answer !== 'object') return 'none';
+      var count = 0;
+      for (var i = 0; i < q.statements.length; i++) {
+        if (typeof answer[i] === 'boolean') count++;
+      }
+      if (count === 0) return 'none';
+      return count === q.statements.length ? 'full' : 'partial';
+    }
+    return 'none';
+  }
+
+  function gradeExam(session, answers) {
+    var rawP1Pts = 0;
+    var part1Correct = 0;
+    var part1Total = 0;
+
+    var rawP2Pts = 0;
+    var part2FullCount = 0;
+    var part2StmtCorrect = 0;
+    var part2StmtTotal = 0;
+    var part2Total = 0;
+
+    var details = {};
+    var rawMax = 0;
+    session.questions.forEach(function (q) {
+      if (q.part === 1) rawMax += PART1_POINTS_EACH;
+      else if (q.part === 2) rawMax += 100;
+    });
+
+    session.questions.forEach(function (q) {
+      var ans = answers[q.num];
+
+      if (q.part === 1) {
+        part1Total++;
+        var isCorrect = typeof ans === 'number' && q.acceptedChoiceIndices.indexOf(ans) !== -1;
+        var rawPts = isCorrect ? PART1_POINTS_EACH : 0;
+        rawP1Pts += rawPts;
+        if (isCorrect) part1Correct++;
+
+        details[q.num] = {
+          part: 1,
+          rawPoints: rawPts,
+          points: toScaledHundredths(rawPts, rawMax),
+          maxPoints: toScaledHundredths(PART1_POINTS_EACH, rawMax),
+          isFull: isCorrect,
+          userAnswer: typeof ans === 'number' ? ans : null
+        };
+      } else if (q.part === 2) {
+        part2Total++;
+        var stmtResults = [];
+        var correctCount = 0;
+        q.statements.forEach(function (st, idx) {
+          part2StmtTotal++;
+          var userVal = ans && typeof ans[idx] === 'boolean' ? ans[idx] : null;
+          var ok = userVal !== null && userVal === st.isTrue;
+          if (ok) {
+            correctCount++;
+            part2StmtCorrect++;
+          }
+          stmtResults.push({ userVal: userVal, isOk: ok, expected: st.isTrue });
+        });
+        var rawP2 = PART2_POINTS_MAP[correctCount] || 0;
+        rawP2Pts += rawP2;
+        if (correctCount === q.statements.length) part2FullCount++;
+
+        details[q.num] = {
+          part: 2,
+          rawPoints: rawP2,
+          points: toScaledHundredths(rawP2, rawMax),
+          maxPoints: toScaledHundredths(100, rawMax),
+          correctCount: correctCount,
+          isFull: correctCount === q.statements.length,
+          stmtResults: stmtResults
+        };
+      }
+    });
+
+    var rawTotal = rawP1Pts + rawP2Pts;
+
+    return {
+      totalPoints: toScaledHundredths(rawTotal, rawMax),
+      maxPoints: rawMax > 0 ? 1000 : 0,
+      rawTotal: rawTotal,
+      rawMax: rawMax,
+      part1: {
+        points: toScaledHundredths(rawP1Pts, rawMax),
+        maxPoints: toScaledHundredths(part1Total * PART1_POINTS_EACH, rawMax),
+        correct: part1Correct,
+        total: part1Total
+      },
+      part2: {
+        points: toScaledHundredths(rawP2Pts, rawMax),
+        maxPoints: toScaledHundredths(part2Total * 100, rawMax),
+        fullCount: part2FullCount,
+        total: part2Total,
+        stmtCorrect: part2StmtCorrect,
+        stmtTotal: part2StmtTotal
+      },
+      details: details
+    };
+  }
+
+  root.GDKTPL_LMS_CORE = {
+    DEFAULT_CONFIG: DEFAULT_CONFIG,
+    PRESETS: PRESETS,
+    PART2_POINTS_MAP: PART2_POINTS_MAP,
+    getBankLimits: getBankLimits,
+    normalizeConfig: normalizeConfig,
+    allocatePart1Quotas: allocatePart1Quotas,
+    getScaledBreakdown: getScaledBreakdown,
+    toScaledHundredths: toScaledHundredths,
+    generateSession: generateSession,
+    gradeExam: gradeExam,
+    formatScore: formatScore,
+    formatTime: formatTime,
+    isQuestionAnsweredState: isQuestionAnsweredState
+  };
+
+  if (typeof document === 'undefined' || !root.GDKTPL_BANK) {
+    return;
+  }
+
+  // ========================================================================
+  // Browser UI Controller
+  // ========================================================================
+  var state = {
+    mode: 'start',
+    config: normalizeConfig(DEFAULT_CONFIG, root.GDKTPL_BANK),
+    session: null,
+    answers: {},
+    pinned: {},
+    filter: 'all',
+    deadline: 0,
+    startedAt: 0,
+    durationSec: DEFAULT_CONFIG.durationMinutes * 60,
+    unlimitedTime: false,
+    timerId: null,
+    warnedLowTime: false,
+    gradeResult: null,
+    autoTimeout: false,
+    elapsedSec: 0
+  };
+
+  var els = {
+    startScreen: document.getElementById('start-screen'),
+    examScreen: document.getElementById('exam-screen'),
+    startBtn: document.getElementById('start-btn'),
+    specDuration: document.getElementById('spec-duration'),
+    specTotalQuestions: document.getElementById('spec-total-questions'),
+    specScale: document.getElementById('spec-scale'),
+    cfgP1: document.getElementById('cfg-p1'),
+    cfgP2: document.getElementById('cfg-p2'),
+    cfgMinutes: document.getElementById('cfg-minutes'),
+    cfgMinDec: document.getElementById('cfg-min-dec'),
+    cfgMinInc: document.getElementById('cfg-min-inc'),
+    cfgUnlimited: document.getElementById('cfg-unlimited'),
+    cfgError: document.getElementById('cfg-error'),
+    cfgP1Hint: document.getElementById('cfg-p1-hint'),
+    cfgP2Hint: document.getElementById('cfg-p2-hint'),
+    tblP1Count: document.getElementById('tbl-p1-count'),
+    tblP1Pts: document.getElementById('tbl-p1-pts'),
+    tblP2Count: document.getElementById('tbl-p2-count'),
+    tblP2Pts: document.getElementById('tbl-p2-pts'),
+    essayRefContainer: document.getElementById('essay-ref-container'),
+    presetBtns: Array.prototype.slice.call(document.querySelectorAll('.preset-btn')),
+    stepperBtns: Array.prototype.slice.call(document.querySelectorAll('.stepper-btn')),
+    modeBadge: document.getElementById('mode-badge'),
+    headerAnswered: document.getElementById('header-answered'),
+    headerPinned: document.getElementById('header-pinned'),
+    headerScorePill: document.getElementById('header-score-pill'),
+    timerBox: document.getElementById('timer-box'),
+    timerDisplay: document.getElementById('timer-display'),
+    headerActionBtn: document.getElementById('header-action-btn'),
+    sidebarActionBtn: document.getElementById('sidebar-action-btn'),
+    sidebarReviewBtn: document.getElementById('sidebar-review-btn'),
+    mobileNavBtn: document.getElementById('mobile-nav-btn'),
+    mobileActionBtn: document.getElementById('mobile-action-btn'),
+    mobileNavBackdrop: document.getElementById('mobile-nav-backdrop'),
+    closeNavDrawerBtn: document.getElementById('close-nav-drawer-btn'),
+    navColumn: document.getElementById('nav-column'),
+    scoreBanner: document.getElementById('score-banner'),
+    questionsContainer: document.getElementById('questions-container'),
+    emptyFilterMsg: document.getElementById('empty-filter-msg'),
+    emptyFilterText: document.getElementById('empty-filter-text'),
+    resetFilterBtn: document.getElementById('reset-filter-btn'),
+    navPanelTitle: document.getElementById('nav-panel-title'),
+    navPanelSub: document.getElementById('nav-panel-sub'),
+    jumpSelect: document.getElementById('jump-select'),
+    filterPendingBtn: document.getElementById('filter-pending-btn'),
+    filterTabs: Array.prototype.slice.call(document.querySelectorAll('.filter-tab')),
+    navGridContainer: document.getElementById('nav-grid-container'),
+    navLegend: document.getElementById('nav-legend'),
+    confirmModal: document.getElementById('confirm-modal'),
+    confirmModalBackdrop: document.getElementById('confirm-modal-backdrop'),
+    closeConfirmXBtn: document.getElementById('close-confirm-x-btn'),
+    cancelSubmitBtn: document.getElementById('cancel-submit-btn'),
+    confirmSubmitBtn: document.getElementById('confirm-submit-btn'),
+    dialogDesc: document.getElementById('confirm-dialog-desc'),
+    dialogStats: document.getElementById('confirm-dialog-stats'),
+    livePolite: document.getElementById('live-polite'),
+    liveAssertive: document.getElementById('live-assertive'),
+    examMainHeading: document.getElementById('exam-main-heading')
+  };
+
+  var targetHighlightTimer = null;
+  var lastFocusedBeforeModal = null;
+
+  function announce(msg, urgent) {
+    var node = urgent ? els.liveAssertive : els.livePolite;
+    if (!node) return;
+    node.textContent = '';
+    setTimeout(function () { node.textContent = msg; }, 20);
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function createPinIconSvg() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z');
+    path.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function renderEssayReference() {
+    if (!els.essayRefContainer || !Array.isArray(root.GDKTPL_BANK.essayReference)) return;
+    els.essayRefContainer.textContent = '';
+    root.GDKTPL_BANK.essayReference.forEach(function (item) {
+      var wrap = el('div', 'essay-ref-item');
+      wrap.appendChild(el('p', 'essay-ref-q', item.title));
+      if (item.context) {
+        wrap.appendChild(el('p', 'essay-ref-context', item.context));
+      }
+      if (item.ask) {
+        wrap.appendChild(el('p', 'essay-ref-q', item.ask));
+      }
+      item.sections.forEach(function (sec) {
+        if (sec.heading) wrap.appendChild(el('p', 'essay-ref-subhead', sec.heading));
+        var ul = el('ul', 'essay-ref-bullets');
+        sec.bullets.forEach(function (b) {
+          ul.appendChild(el('li', null, b));
+        });
+        wrap.appendChild(ul);
+      });
+      els.essayRefContainer.appendChild(wrap);
+    });
+  }
+
+  function clearTimer() {
+    if (state.timerId !== null) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function startTimer() {
+    clearTimer();
+    var cfg = state.session.config;
+    state.startedAt = Date.now();
+    state.unlimitedTime = Boolean(cfg.unlimitedTime);
+    state.durationSec = cfg.durationMinutes * 60;
+    state.deadline = state.startedAt + state.durationSec * 1000;
+    state.warnedLowTime = false;
+    els.timerBox.classList.remove('timer-warning');
+
+    if (state.unlimitedTime) {
+      els.timerBox.setAttribute('aria-label', 'Thời gian đã làm');
+      els.timerDisplay.textContent = '00:00';
+      state.timerId = setInterval(function () {
+        var elapsed = Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000));
+        els.timerDisplay.textContent = formatTime(elapsed);
+      }, 500);
+      return;
+    }
+
+    var warnSec = Math.min(WARN_THRESHOLD_SEC, Math.max(10, Math.floor(state.durationSec * 0.2)));
+    els.timerBox.setAttribute('aria-label', 'Thời gian còn lại');
+    els.timerDisplay.textContent = formatTime(state.durationSec);
+
+    state.timerId = setInterval(function () {
+      var remainingSec = Math.ceil((state.deadline - Date.now()) / 1000);
+      if (remainingSec <= 0) {
+        els.timerDisplay.textContent = '00:00';
+        submitExam({ autoTimeout: true });
+        return;
+      }
+      els.timerDisplay.textContent = formatTime(remainingSec);
+      if (remainingSec <= warnSec && !state.warnedLowTime) {
+        state.warnedLowTime = true;
+        els.timerBox.classList.add('timer-warning');
+        announce('Cảnh báo: Sắp hết thời gian làm bài (còn ' + formatTime(remainingSec) + ').', true);
+      }
+    }, 250);
+  }
+
+  function updateStartPreview() {
+    var limits = getBankLimits(root.GDKTPL_BANK);
+    els.cfgP1.max = String(limits.p1Max);
+    els.cfgP2.max = String(limits.p2Max);
+    els.cfgP1Hint.textContent = '0–' + limits.p1Max + ' câu';
+    els.cfgP2Hint.textContent = '0–' + limits.p2Max + ' câu';
+
+    var cfg = state.config;
+    var scaled = getScaledBreakdown(cfg);
+
+    els.cfgMinutes.disabled = cfg.unlimitedTime;
+    els.cfgMinDec.disabled = cfg.unlimitedTime;
+    els.cfgMinInc.disabled = cfg.unlimitedTime;
+
+    els.specDuration.textContent = cfg.unlimitedTime ? 'Không giới hạn' : cfg.durationMinutes + ' phút';
+    els.specTotalQuestions.textContent = cfg.totalQuestions + ' câu';
+    els.specScale.textContent = cfg.totalQuestions > 0 ? '10,00 điểm' : '0,00 điểm';
+
+    els.tblP1Count.textContent = cfg.part1Count + ' câu';
+    els.tblP1Pts.textContent = formatScore(scaled.p1Max) + ' đ';
+    els.tblP2Count.textContent = cfg.part2Count + ' câu';
+    els.tblP2Pts.textContent = formatScore(scaled.p2Max) + ' đ';
+
+    var invalid = cfg.totalQuestions < 1;
+    els.cfgError.hidden = !invalid;
+    els.startBtn.disabled = invalid;
+
+    els.presetBtns.forEach(function (btn) {
+      var p = PRESETS[btn.dataset.preset];
+      var match = Boolean(
+        p &&
+        p.part1Count === cfg.part1Count &&
+        p.part2Count === cfg.part2Count &&
+        p.durationMinutes === cfg.durationMinutes &&
+        p.unlimitedTime === cfg.unlimitedTime
+      );
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
+  }
+
+  function syncConfigFromInputs() {
+    state.config = normalizeConfig({
+      part1Count: els.cfgP1.value,
+      part2Count: els.cfgP2.value,
+      durationMinutes: els.cfgMinutes.value,
+      unlimitedTime: els.cfgUnlimited.checked
+    }, root.GDKTPL_BANK);
+    updateStartPreview();
+  }
+
+  function clampConfigInputs() {
+    syncConfigFromInputs();
+    els.cfgP1.value = String(state.config.part1Count);
+    els.cfgP2.value = String(state.config.part2Count);
+    els.cfgMinutes.value = String(state.config.durationMinutes);
+  }
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    state.config = normalizeConfig(p, root.GDKTPL_BANK);
+    els.cfgP1.value = String(state.config.part1Count);
+    els.cfgP2.value = String(state.config.part2Count);
+    els.cfgMinutes.value = String(state.config.durationMinutes);
+    els.cfgUnlimited.checked = state.config.unlimitedTime;
+    updateStartPreview();
+  }
+
+  function formatRangeText(range) {
+    if (!range || range.count <= 0) return '';
+    return range.start === range.end ? 'Câu ' + range.start : 'Câu ' + range.start + '–' + range.end;
+  }
+
+  function startNewExam() {
+    if (state.mode === 'start') clampConfigInputs();
+    if (state.config.totalQuestions < 1) {
+      updateStartPreview();
+      return;
+    }
+
+    clearTimer();
+    state.mode = 'exam';
+    state.session = generateSession(root.GDKTPL_BANK, state.config);
+    state.answers = {};
+    state.pinned = {};
+    state.filter = 'all';
+    state.gradeResult = null;
+    state.autoTimeout = false;
+    state.elapsedSec = 0;
+
+    document.title = 'Đang làm bài | Kiểm tra GDKTPL 10';
+    els.startScreen.hidden = true;
+    els.examScreen.hidden = false;
+    els.scoreBanner.hidden = true;
+    els.scoreBanner.textContent = '';
+
+    els.modeBadge.textContent = 'Đang làm bài';
+    els.modeBadge.classList.remove('is-review');
+    els.headerActionBtn.textContent = 'Nộp bài';
+    els.sidebarActionBtn.textContent = 'Nộp bài';
+    els.mobileActionBtn.textContent = 'Nộp bài';
+    els.sidebarReviewBtn.hidden = true;
+    els.headerScorePill.hidden = true;
+    els.headerScorePill.textContent = '';
+    els.timerBox.hidden = false;
+
+    closeConfirmSubmit(false);
+    closeMobileDrawer();
+
+    els.navPanelTitle.textContent = 'Khung chọn câu hỏi';
+    els.navPanelSub.textContent = 'Chọn số câu để di chuyển nhanh';
+    els.filterPendingBtn.textContent = 'Chưa làm';
+    els.examMainHeading.textContent = 'Bài kiểm tra GDKTPL 10 – ' + state.session.totalQuestions + ' câu hỏi';
+
+    renderQuestions();
+    renderNavGrid();
+    renderLegend();
+    syncFilterButtons();
+    updateAllStatuses();
+    startTimer();
+
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    announce(
+      'Đã bắt đầu bài kiểm tra GDKTPL 10 gồm ' + state.session.totalQuestions + ' câu hỏi, thời gian ' +
+        (state.session.config.unlimitedTime ? 'không giới hạn.' : state.session.config.durationMinutes + ' phút.'),
+      false
+    );
+  }
+
+  function returnToStart() {
+    clearTimer();
+    closeConfirmSubmit(false);
+    closeMobileDrawer();
+    state.mode = 'start';
+    document.title = 'Kiểm tra ôn tập cuối kì 1 – GDKTPL 10';
+    els.examScreen.hidden = true;
+    els.startScreen.hidden = false;
+    updateStartPreview();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function renderPartHeading(title, desc) {
+    var box = el('div', 'part-heading');
+    box.appendChild(el('h2', null, title));
+    if (desc) box.appendChild(el('p', null, desc));
+    return box;
+  }
+
+  function renderQuestions() {
+    var container = els.questionsContainer;
+    container.textContent = '';
+
+    var currentPart = 0;
+    var isReview = state.mode === 'review';
+    var scaled = getScaledBreakdown(state.session.config);
+    var ranges = state.session.ranges;
+
+    state.session.questions.forEach(function (q) {
+      if (q.part !== currentPart) {
+        currentPart = q.part;
+        var rangeText = formatRangeText(ranges[currentPart]);
+        var pHead;
+        if (currentPart === 1) {
+          pHead = renderPartHeading(
+            'PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN',
+            rangeText + ' · Chọn 1 đáp án đúng (A, B, C hoặc D) · ' +
+              formatScore(scaled.p1Each) + ' điểm/câu (' + formatScore(scaled.p1Max) + ' điểm).'
+          );
+        } else {
+          pHead = renderPartHeading(
+            'PHẦN II: TRẮC NGHIỆM ĐÚNG – SAI',
+            rangeText + ' · Mỗi câu gồm 4 ý a, b, c, d đã được đảo ngẫu nhiên · Đúng 1 ý: ' +
+              formatScore(scaled.p2Levels[1]) + ' đ; 2 ý: ' + formatScore(scaled.p2Levels[2]) +
+              ' đ; 3 ý: ' + formatScore(scaled.p2Levels[3]) + ' đ; 4 ý: ' + formatScore(scaled.p2Levels[4]) +
+              ' đ (' + formatScore(scaled.p2Max) + ' điểm).'
+          );
+        }
+        pHead.dataset.part = String(currentPart);
+        container.appendChild(pHead);
+      }
+
+      var card = el('article', 'q-card');
+      card.id = 'q-card-' + q.num;
+      card.dataset.num = String(q.num);
+      card.dataset.part = String(q.part);
+
+      var qHeader = el('div', 'q-header');
+      var qMeta = el('div', 'q-meta');
+      var qTitle = el('h3', 'q-num', 'Câu ' + q.num);
+      qTitle.id = 'q-title-' + q.num;
+      qTitle.setAttribute('tabindex', '-1');
+      qMeta.appendChild(qTitle);
+
+      if (q.part === 1) {
+        qMeta.appendChild(el('span', 'q-tag', q.sectionHeading + ' · ' + formatScore(scaled.p1Each) + ' đ'));
+        if (q.acceptedChoiceIndices.length > 1) {
+          qMeta.appendChild(el('span', 'dual-badge', 'Chấp nhận 2 đáp án trùng'));
+        }
+      } else {
+        qMeta.appendChild(el('span', 'q-tag', (q.topic ? q.topic + ' · ' : '') + 'Tối đa ' + formatScore(scaled.p2Each) + ' đ'));
+      }
+
+      var detail = isReview && state.gradeResult ? state.gradeResult.details[q.num] : null;
+      if (detail) {
+        var badge = el(
+          'span',
+          'q-result-badge ' + (detail.isFull ? 'is-ok' : 'is-err'),
+          (detail.isFull ? 'Đúng · ' : (detail.points > 0 ? 'Thiếu ý · ' : 'Sai · ')) +
+            formatScore(detail.points) + '/' + formatScore(detail.maxPoints) + ' đ'
+        );
+        qMeta.appendChild(badge);
+        card.classList.add(detail.isFull ? 'is-graded-ok' : 'is-graded-err');
+      }
+
+      var pinBtn = el('button', 'pin-btn');
+      pinBtn.type = 'button';
+      pinBtn.dataset.pinNum = String(q.num);
+      var isPinned = Boolean(state.pinned[q.num]);
+      pinBtn.setAttribute('aria-pressed', isPinned ? 'true' : 'false');
+      pinBtn.appendChild(createPinIconSvg());
+      pinBtn.appendChild(el('span', 'pin-btn-text', isPinned ? 'Đã ghim' : 'Ghim câu hỏi'));
+      pinBtn.setAttribute('aria-label', (isPinned ? 'Bỏ ghim câu ' : 'Ghim câu ') + q.num);
+      if (isPinned) card.classList.add('is-pinned');
+      pinBtn.addEventListener('click', function () { togglePin(q.num); });
+
+      qHeader.appendChild(qMeta);
+      qHeader.appendChild(pinBtn);
+      card.appendChild(qHeader);
+
+      if (q.part === 1) {
+        renderPart1Body(card, q, detail);
+      } else {
+        renderPart2Body(card, q, detail);
+      }
+
+      container.appendChild(card);
+    });
+
+    applyPaperFilter();
+  }
+
+  function renderPart1Body(card, q, detail) {
+    var stem = el('div', 'q-stem');
+    var p = document.createElement('p');
+    p.innerHTML = q.textHtml;
+    stem.appendChild(p);
+    card.appendChild(stem);
+
+    var fieldset = el('fieldset', 'q-fieldset');
+    fieldset.appendChild(el('legend', 'visually-hidden', 'Chọn đáp án cho Câu ' + q.num));
+
+    var optList = el('div', 'options-list');
+    var currentChoice = state.answers[q.num];
+    var isReview = state.mode === 'review';
+
+    q.options.forEach(function (optText, idx) {
+      var inputId = 'q' + q.num + '-opt' + idx;
+      var label = el('label', 'option-label');
+      label.setAttribute('for', inputId);
+
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.id = inputId;
+      input.name = 'q-' + q.num;
+      input.value = String(idx);
+      input.checked = currentChoice === idx;
+      if (isReview) input.disabled = true;
+
+      var statusTag = null;
+      var isPrimary = idx === q.primaryChoiceIndex;
+      var isAccepted = q.acceptedChoiceIndices.indexOf(idx) !== -1;
+
+      if (isReview) {
+        label.classList.add('is-locked');
+        if (isPrimary || isAccepted) {
+          label.classList.add('is-correct-choice');
+          statusTag = el('span', 'option-status', 'Đáp án đúng');
+        } else if (currentChoice === idx) {
+          label.classList.add('is-wrong-choice');
+          statusTag = el('span', 'option-status', 'Bạn chọn');
+        }
+      } else if (currentChoice === idx) {
+        label.classList.add('is-selected');
+      }
+
+      input.addEventListener('change', function () {
+        if (state.mode !== 'exam') return;
+        state.answers[q.num] = idx;
+        optList.querySelectorAll('.option-label').forEach(function (lb, sIdx) {
+          lb.classList.toggle('is-selected', sIdx === idx);
+        });
+        updateAllStatuses();
+      });
+
+      label.appendChild(input);
+      label.appendChild(el('span', 'option-letter', OPTION_LETTERS[idx] + '.'));
+      label.appendChild(el('span', 'option-text', optText));
+      if (statusTag) label.appendChild(statusTag);
+      optList.appendChild(label);
+    });
+
+    fieldset.appendChild(optList);
+    card.appendChild(fieldset);
+
+    if (isReview && detail) {
+      var expBox = el('div', 'answer-explanation');
+      var head = el('div', 'answer-explanation-head');
+      head.appendChild(document.createTextNode('Đáp án đúng: '));
+      var ansLetters = q.acceptedChoiceIndices.map(function (i) { return OPTION_LETTERS[i]; }).join(' / ');
+      head.appendChild(el('span', 'ans-val', ansLetters + '. ' + q.options[q.primaryChoiceIndex]));
+      expBox.appendChild(head);
+      if (q.explanation) {
+        expBox.appendChild(el('p', 'answer-exp-text', q.explanation));
+      }
+      card.appendChild(expBox);
+    }
+  }
+
+  function renderPart2Body(card, q, detail) {
+    var stem = el('div', 'q-stem');
+    stem.appendChild(el('p', null, 'Đọc thông tin tình huống sau và chọn Đúng hoặc Sai cho mỗi nhận định:'));
+    card.appendChild(stem);
+
+    if (q.paragraphs && q.paragraphs.length > 0) {
+      var passage = el('div', 'q-passage');
+      q.paragraphs.forEach(function (para) {
+        passage.appendChild(el('p', null, para));
+      });
+      card.appendChild(passage);
+    }
+
+    var isReview = state.mode === 'review';
+    var tfList = el('div', 'tf-list');
+    var ansMap = state.answers[q.num] && typeof state.answers[q.num] === 'object' ? state.answers[q.num] : {};
+
+    q.statements.forEach(function (st, sIdx) {
+      var row = el('div', 'tf-row');
+      var stResult = detail ? detail.stmtResults[sIdx] : null;
+      if (isReview && stResult) {
+        row.classList.add(stResult.isOk ? 'is-stmt-ok' : 'is-stmt-err');
+      }
+
+      var textWrap = el('div', 'tf-text');
+      textWrap.appendChild(el('span', 'tf-label-char', st.label));
+      textWrap.appendChild(document.createTextNode(' ' + st.text));
+      row.appendChild(textWrap);
+
+      var controls = el('fieldset', 'tf-controls q-fieldset');
+      controls.appendChild(el('legend', 'visually-hidden', 'Câu ' + q.num + ' ý ' + st.label));
+
+      [
+        { val: true, text: 'Đúng', code: 't' },
+        { val: false, text: 'Sai', code: 'f' }
+      ].forEach(function (opt) {
+        var inputId = 'q' + q.num + '-s' + sIdx + '-' + opt.code;
+        var label = el('label', 'tf-choice');
+        label.setAttribute('for', inputId);
+
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.id = inputId;
+        input.name = 'q-' + q.num + '-s' + sIdx;
+        input.value = opt.code;
+        input.checked = ansMap[sIdx] === opt.val;
+        if (isReview) {
+          input.disabled = true;
+          label.classList.add('is-locked');
+        }
+        if (ansMap[sIdx] === opt.val) {
+          label.classList.add('is-selected');
+        }
+
+        input.addEventListener('change', function () {
+          if (state.mode !== 'exam') return;
+          if (!state.answers[q.num] || typeof state.answers[q.num] !== 'object') {
+            state.answers[q.num] = {};
+          }
+          state.answers[q.num][sIdx] = opt.val;
+          controls.querySelectorAll('.tf-choice').forEach(function (lb) {
+            var r = lb.querySelector('input');
+            lb.classList.toggle('is-selected', Boolean(r && r.checked));
+          });
+          updateAllStatuses();
+        });
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(opt.text));
+        controls.appendChild(label);
+      });
+
+      row.appendChild(controls);
+
+      if (isReview && stResult) {
+        var fb = el('div', 'tf-feedback');
+        var tag = el(
+          'span',
+          'tf-feedback-tag ' + (stResult.isOk ? 'is-ok' : 'is-err'),
+          'Đáp án: ' + (st.isTrue ? 'Đúng' : 'Sai') + (stResult.isOk ? ' (Đúng)' : stResult.userVal === null ? ' (Chưa chọn)' : ' (Chưa đúng)')
+        );
+        fb.appendChild(tag);
+        if (st.explanation) {
+          fb.appendChild(document.createTextNode('— ' + st.explanation));
+        }
+        row.appendChild(fb);
+      }
+
+      tfList.appendChild(row);
+    });
+
+    card.appendChild(tfList);
+  }
+
+  function renderNavGrid() {
+    var container = els.navGridContainer;
+    container.textContent = '';
+
+    var ranges = state.session.ranges;
+    [
+      { label: 'Phần I – ABCD', part: 1 },
+      { label: 'Phần II – Đúng/Sai', part: 2 }
+    ].forEach(function (grp) {
+      var r = ranges[grp.part];
+      if (!r || r.count <= 0) return;
+      var rangeNums = r.start === r.end ? String(r.start) : r.start + '–' + r.end;
+      var gWrap = el('div', 'nav-group');
+      gWrap.appendChild(el('div', 'nav-group-label', grp.label + ' (' + rangeNums + ')'));
+      var grid = el('div', 'nav-grid');
+
+      state.session.questions.forEach(function (q) {
+        if (q.part !== grp.part) return;
+        var btn = el('button', 'nav-cell', String(q.num));
+        btn.type = 'button';
+        btn.dataset.navNum = String(q.num);
+        btn.addEventListener('click', function () { jumpToQuestion(q.num); });
+        grid.appendChild(btn);
+      });
+
+      gWrap.appendChild(grid);
+      container.appendChild(gWrap);
+    });
+  }
+
+  function renderLegend() {
+    var legend = els.navLegend;
+    legend.textContent = '';
+    var items = state.mode === 'review'
+      ? [
+          { cls: 'is-ok', text: 'Đủ điểm' },
+          { cls: 'is-err', text: 'Sai / thiếu ý' },
+          { cls: 'is-pinned', text: 'Đã ghim' }
+        ]
+      : [
+          { cls: '', text: 'Chưa làm' },
+          { cls: 'is-partial', text: 'Làm dở' },
+          { cls: 'is-answered', text: 'Đã làm' },
+          { cls: 'is-pinned', text: 'Đã ghim' }
+        ];
+    items.forEach(function (it) {
+      var li = el('li', 'legend-item');
+      li.appendChild(el('span', 'legend-swatch ' + it.cls));
+      li.appendChild(document.createTextNode(it.text));
+      legend.appendChild(li);
+    });
+  }
+
+  function getCounts() {
+    var full = 0;
+    var partial = 0;
+    var none = 0;
+    var pinned = 0;
+    state.session.questions.forEach(function (q) {
+      var st = isQuestionAnsweredState(q, state.answers[q.num]);
+      if (st === 'full') full++;
+      else if (st === 'partial') partial++;
+      else none++;
+      if (state.pinned[q.num]) pinned++;
+    });
+    return { full: full, partial: partial, none: none, pinned: pinned, total: state.session.totalQuestions };
+  }
+
+  function updateAllStatuses() {
+    if (!state.session) return;
+    var counts = getCounts();
+    els.headerAnswered.textContent = counts.full + '/' + counts.total;
+    els.headerPinned.textContent = String(counts.pinned);
+
+    var isReview = state.mode === 'review';
+    if (isReview && state.gradeResult) {
+      var correctTotal = state.gradeResult.part1.correct + state.gradeResult.part2.fullCount;
+      els.mobileNavBtn.textContent = 'Xem đáp án (' + correctTotal + '/' + counts.total + ' đúng)';
+    } else {
+      els.mobileNavBtn.textContent = 'Câu hỏi (' + counts.full + '/' + counts.total + (counts.pinned > 0 ? ' · Ghim ' + counts.pinned : '') + ')';
+    }
+
+    var prevJumpVal = els.jumpSelect.value;
+    els.jumpSelect.textContent = '';
+
+    state.session.questions.forEach(function (q) {
+      var isPinned = Boolean(state.pinned[q.num]);
+      var ansState = isQuestionAnsweredState(q, state.answers[q.num]);
+      var detail = isReview && state.gradeResult ? state.gradeResult.details[q.num] : null;
+
+      var cell = els.navGridContainer.querySelector('[data-nav-num="' + q.num + '"]');
+      if (cell) {
+        cell.classList.remove('is-answered', 'is-partial', 'is-ok', 'is-err', 'is-pinned', 'is-dimmed');
+        if (isReview && detail) {
+          cell.classList.add(detail.isFull ? 'is-ok' : 'is-err');
+        } else if (ansState === 'full') {
+          cell.classList.add('is-answered');
+        } else if (ansState === 'partial') {
+          cell.classList.add('is-partial');
+        }
+        if (isPinned) cell.classList.add('is-pinned');
+
+        var statusWord = isReview && detail
+          ? (detail.isFull ? 'đủ điểm' : (detail.points > 0 ? 'thiếu ý' : 'sai'))
+          : (ansState === 'full' ? 'đã làm' : ansState === 'partial' ? 'làm dở' : 'chưa làm');
+        cell.setAttribute('aria-label', 'Câu ' + q.num + ', ' + statusWord + (isPinned ? ', đã ghim' : ''));
+        if (!questionMatchesFilter(q)) cell.classList.add('is-dimmed');
+      }
+
+      var partLabel = q.part === 1 ? 'Phần I' : 'Phần II';
+      var statusParts = [];
+      if (isReview && detail) statusParts.push(detail.isFull ? 'Đúng' : (detail.points > 0 ? 'Thiếu ý' : 'Sai'));
+      else if (ansState === 'full') statusParts.push('Đã làm');
+      else if (ansState === 'partial') statusParts.push('Làm dở');
+      else statusParts.push('Chưa làm');
+      if (isPinned) statusParts.push('Đã ghim');
+
+      var opt = document.createElement('option');
+      opt.value = String(q.num);
+      opt.textContent = 'Câu ' + q.num + ' (' + partLabel + ') — ' + statusParts.join(' · ');
+      els.jumpSelect.appendChild(opt);
+    });
+
+    if (prevJumpVal && els.jumpSelect.querySelector('option[value="' + prevJumpVal + '"]')) {
+      els.jumpSelect.value = prevJumpVal;
+    }
+
+    applyPaperFilter();
+  }
+
+  function questionMatchesFilter(q) {
+    if (state.filter === 'all') return true;
+    if (state.filter === 'pinned') return Boolean(state.pinned[q.num]);
+    if (state.filter === 'pending') {
+      if (state.mode === 'review' && state.gradeResult) {
+        return !state.gradeResult.details[q.num].isFull;
+      }
+      return isQuestionAnsweredState(q, state.answers[q.num]) !== 'full';
+    }
+    return true;
+  }
+
+  function applyPaperFilter() {
+    if (!state.session) return;
+    var visibleCount = 0;
+    var partVisible = { 1: 0, 2: 0 };
+
+    state.session.questions.forEach(function (q) {
+      var card = document.getElementById('q-card-' + q.num);
+      if (!card) return;
+      var show = questionMatchesFilter(q);
+      card.hidden = !show;
+      if (show) {
+        visibleCount++;
+        partVisible[q.part]++;
+      }
+    });
+
+    els.questionsContainer.querySelectorAll('.part-heading').forEach(function (ph) {
+      ph.hidden = partVisible[Number(ph.dataset.part)] === 0;
+    });
+
+    if (visibleCount === 0) {
+      els.emptyFilterMsg.hidden = false;
+      if (state.filter === 'pinned') {
+        els.emptyFilterText.textContent = 'Chưa có câu hỏi nào được ghim.';
+      } else if (state.mode === 'review') {
+        els.emptyFilterText.textContent = 'Tất cả câu hỏi đều đạt điểm tối đa!';
+      } else {
+        els.emptyFilterText.textContent = 'Bạn đã trả lời tất cả câu hỏi.';
+      }
+    } else {
+      els.emptyFilterMsg.hidden = true;
+    }
+  }
+
+  function setFilter(nextFilter) {
+    state.filter = nextFilter;
+    syncFilterButtons();
+    updateAllStatuses();
+    if (window.innerWidth <= 959 && state.mode !== 'start') {
+      closeMobileDrawer();
+    }
+  }
+
+  function syncFilterButtons() {
+    els.filterTabs.forEach(function (btn) {
+      var active = btn.dataset.filter === state.filter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function togglePin(num) {
+    var next = !state.pinned[num];
+    state.pinned[num] = next;
+    var card = document.getElementById('q-card-' + num);
+    if (card) {
+      card.classList.toggle('is-pinned', next);
+      var btn = card.querySelector('.pin-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        btn.setAttribute('aria-label', (next ? 'Bỏ ghim câu ' : 'Ghim câu ') + num);
+        var txt = btn.querySelector('.pin-btn-text');
+        if (txt) txt.textContent = next ? 'Đã ghim' : 'Ghim câu hỏi';
+      }
+    }
+    updateAllStatuses();
+    announce((next ? 'Đã ghim câu ' : 'Đã bỏ ghim câu ') + num + '.', false);
+  }
+
+  function openMobileDrawer() {
+    els.navColumn.classList.add('is-drawer-open');
+    els.mobileNavBackdrop.hidden = false;
+    els.mobileNavBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeMobileDrawer() {
+    els.navColumn.classList.remove('is-drawer-open');
+    els.mobileNavBackdrop.hidden = true;
+    els.mobileNavBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleMobileDrawer() {
+    if (els.navColumn.classList.contains('is-drawer-open')) closeMobileDrawer();
+    else openMobileDrawer();
+  }
+
+  function jumpToQuestion(num) {
+    if (!state.session) return;
+    var q = state.session.questions.find(function (item) { return item.num === num; });
+    if (!q) return;
+    closeMobileDrawer();
+    if (!questionMatchesFilter(q)) {
+      state.filter = 'all';
+      syncFilterButtons();
+      updateAllStatuses();
+    }
+    els.jumpSelect.value = String(num);
+    var card = document.getElementById('q-card-' + num);
+    if (!card) return;
+    var prev = els.questionsContainer.querySelector('.q-card.is-target');
+    if (prev) prev.classList.remove('is-target');
+    card.classList.add('is-target');
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var titleEl = document.getElementById('q-title-' + num);
+    if (titleEl) titleEl.focus({ preventScroll: true });
+    if (targetHighlightTimer) clearTimeout(targetHighlightTimer);
+    targetHighlightTimer = setTimeout(function () { card.classList.remove('is-target'); }, 1800);
+  }
+
+  function openConfirmSubmit() {
+    if (state.mode !== 'exam') return;
+    closeMobileDrawer();
+    var counts = getCounts();
+    var incomplete = counts.none + counts.partial;
+    els.dialogDesc.textContent = incomplete > 0
+      ? 'Bạn vẫn còn câu chưa hoàn thành. Bạn có chắc muốn nộp bài ngay bây giờ?'
+      : 'Bạn đã trả lời đầy đủ tất cả câu hỏi. Sau khi nộp bài, hệ thống sẽ chấm điểm và hiển thị đáp án chi tiết.';
+    els.dialogStats.textContent = '';
+    [
+      'Đã hoàn thành: ' + counts.full + '/' + counts.total + ' câu',
+      'Chưa làm / làm dở: ' + incomplete + ' câu' + (counts.partial > 0 ? ' (trong đó ' + counts.partial + ' câu Đúng–Sai làm dở)' : ''),
+      'Câu đang ghim: ' + counts.pinned + ' câu'
+    ].forEach(function (t) { els.dialogStats.appendChild(el('li', null, t)); });
+    lastFocusedBeforeModal = document.activeElement;
+    els.confirmModal.hidden = false;
+    els.cancelSubmitBtn.focus();
+  }
+
+  function closeConfirmSubmit(restoreFocus) {
+    if (!els.confirmModal || els.confirmModal.hidden) return;
+    els.confirmModal.hidden = true;
+    if (restoreFocus && lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+      try { lastFocusedBeforeModal.focus(); } catch (e) {}
+    }
+    lastFocusedBeforeModal = null;
+  }
+
+  function renderScoreBanner() {
+    var r = state.gradeResult;
+    var banner = els.scoreBanner;
+    banner.textContent = '';
+    banner.hidden = false;
+
+    var top = el('div', 'score-banner-top');
+    var left = el('div');
+    var title = el('h2', 'score-banner-title', 'Kết quả bài kiểm tra');
+    title.id = 'score-banner-title';
+    left.appendChild(title);
+
+    var meta = el('div', 'score-banner-meta');
+    meta.appendChild(el('span', null, 'Thời gian làm bài: ' + formatTime(state.elapsedSec)));
+    meta.appendChild(el('span', null, 'Đã ghim: ' + getCounts().pinned));
+    left.appendChild(meta);
+
+    if (state.autoTimeout) {
+      left.appendChild(el('p', 'timeout-note', 'Đã hết thời gian ' + state.session.config.durationMinutes + ' phút. Hệ thống tự động nộp bài và chấm điểm.'));
+    }
+
+    var totalBox = el('div', 'score-total-box');
+    totalBox.appendChild(el('span', 'score-total-label', 'Tổng điểm'));
+    var scoreLine = el('div', 'score-total-num', formatScore(r.totalPoints));
+    scoreLine.appendChild(el('span', 'score-total-max', ' / 10,00'));
+    totalBox.appendChild(scoreLine);
+
+    top.appendChild(left);
+    top.appendChild(totalBox);
+    banner.appendChild(top);
+
+    var breakdown = el('div', 'score-breakdown');
+    if (r.part1.total > 0) {
+      var item1 = el('div', 'score-part-item');
+      item1.appendChild(el('span', 'score-part-label', 'Phần I – Trắc nghiệm ABCD'));
+      item1.appendChild(el('strong', 'score-part-val', formatScore(r.part1.points) + ' / ' + formatScore(r.part1.maxPoints) + ' đ'));
+      item1.appendChild(el('span', 'score-part-detail', 'Đúng ' + r.part1.correct + '/' + r.part1.total + ' câu'));
+      breakdown.appendChild(item1);
+    }
+    if (r.part2.total > 0) {
+      var item2 = el('div', 'score-part-item');
+      item2.appendChild(el('span', 'score-part-label', 'Phần II – Đúng / Sai'));
+      item2.appendChild(el('strong', 'score-part-val', formatScore(r.part2.points) + ' / ' + formatScore(r.part2.maxPoints) + ' đ'));
+      item2.appendChild(el('span', 'score-part-detail', 'Đúng ' + r.part2.stmtCorrect + '/' + r.part2.stmtTotal + ' ý (' + r.part2.fullCount + '/' + r.part2.total + ' câu trọn vẹn)'));
+      breakdown.appendChild(item2);
+    }
+    banner.appendChild(breakdown);
+
+    var actions = el('div', 'score-banner-actions');
+    var retryBtn = el('button', 'btn btn-primary', 'Làm đề mới (cùng cấu hình)');
+    retryBtn.type = 'button';
+    retryBtn.addEventListener('click', startNewExam);
+    var cfgBtn = el('button', 'btn btn-secondary', 'Đổi cấu hình đề');
+    cfgBtn.type = 'button';
+    cfgBtn.addEventListener('click', returnToStart);
+    actions.appendChild(retryBtn);
+    actions.appendChild(cfgBtn);
+    banner.appendChild(actions);
+  }
+
+  function submitExam(opts) {
+    if (state.mode !== 'exam') return;
+    clearTimer();
+    closeConfirmSubmit(false);
+    closeMobileDrawer();
+
+    var autoTimeout = Boolean(opts && opts.autoTimeout);
+    state.autoTimeout = autoTimeout;
+    var rawElapsed = Math.max(0, Math.round((Date.now() - state.startedAt) / 1000));
+    state.elapsedSec = state.unlimitedTime ? rawElapsed : (autoTimeout ? state.durationSec : Math.min(state.durationSec, rawElapsed));
+    state.mode = 'review';
+    state.filter = 'all';
+    state.gradeResult = gradeExam(state.session, state.answers);
+
+    var formattedTotal = formatScore(state.gradeResult.totalPoints);
+    document.title = 'Kết quả: ' + formattedTotal + '/10 | GDKTPL 10';
+    els.modeBadge.textContent = 'Đã nộp bài – Xem đáp án';
+    els.modeBadge.classList.add('is-review');
+    els.headerActionBtn.textContent = 'Làm đề mới';
+    els.sidebarActionBtn.textContent = 'Làm đề mới';
+    els.mobileActionBtn.textContent = 'Làm đề mới';
+    els.sidebarReviewBtn.hidden = false;
+    els.headerScorePill.textContent = formattedTotal + ' / 10 đ';
+    els.headerScorePill.hidden = false;
+    els.timerBox.hidden = true;
+
+    els.navPanelTitle.textContent = 'Khung chọn đáp án';
+    els.navPanelSub.textContent = 'Chọn số câu để xem đáp án và giải thích';
+    els.filterPendingBtn.textContent = 'Chưa đúng';
+    els.examMainHeading.textContent = 'Kết quả và đáp án chi tiết bài kiểm tra GDKTPL 10';
+
+    renderScoreBanner();
+    renderQuestions();
+    renderLegend();
+    syncFilterButtons();
+    updateAllStatuses();
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    announce(
+      (autoTimeout ? 'Hết giờ, bài đã được tự động nộp. ' : 'Đã nộp bài thành công. ') +
+        'Điểm số của bạn là ' + formattedTotal + ' trên 10,00 điểm.',
+      true
+    );
+  }
+
+  // Bindings
+  els.startBtn.addEventListener('click', startNewExam);
+  els.presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyPreset(btn.dataset.preset); });
+  });
+  els.stepperBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.dataset.target);
+      if (!target || target.disabled) return;
+      var step = Number(btn.dataset.step) || 0;
+      var min = Number(target.min);
+      var max = Number(target.max);
+      var cur = Number(target.value);
+      if (!Number.isFinite(cur)) cur = min;
+      target.value = String(Math.min(max, Math.max(min, Math.round(cur + step))));
+      syncConfigFromInputs();
+    });
+  });
+  [els.cfgP1, els.cfgP2, els.cfgMinutes].forEach(function (input) {
+    input.addEventListener('input', syncConfigFromInputs);
+    input.addEventListener('change', clampConfigInputs);
+  });
+  els.cfgUnlimited.addEventListener('change', syncConfigFromInputs);
+
+  [els.headerActionBtn, els.sidebarActionBtn, els.mobileActionBtn].forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (state.mode === 'exam') openConfirmSubmit();
+      else startNewExam();
+    });
+  });
+
+  els.mobileNavBtn.addEventListener('click', toggleMobileDrawer);
+  els.closeNavDrawerBtn.addEventListener('click', closeMobileDrawer);
+  els.mobileNavBackdrop.addEventListener('click', closeMobileDrawer);
+  els.sidebarReviewBtn.addEventListener('click', returnToStart);
+  els.jumpSelect.addEventListener('change', function () {
+    var num = Number(els.jumpSelect.value);
+    if (Number.isInteger(num) && num >= 1) jumpToQuestion(num);
+  });
+  els.filterTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () { setFilter(btn.dataset.filter); });
+  });
+  els.resetFilterBtn.addEventListener('click', function () { setFilter('all'); });
+
+  els.cancelSubmitBtn.addEventListener('click', function () { closeConfirmSubmit(true); });
+  els.closeConfirmXBtn.addEventListener('click', function () { closeConfirmSubmit(true); });
+  els.confirmModalBackdrop.addEventListener('click', function () { closeConfirmSubmit(true); });
+  els.confirmSubmitBtn.addEventListener('click', function () {
+    closeConfirmSubmit(false);
+    submitExam({ autoTimeout: false });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!els.confirmModal.hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeConfirmSubmit(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusable = [els.closeConfirmXBtn, els.cancelSubmitBtn, els.confirmSubmitBtn].filter(Boolean);
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
+    if (e.key === 'Escape' && els.navColumn.classList.contains('is-drawer-open')) {
+      closeMobileDrawer();
+    }
+  });
+
+  renderEssayReference();
+  updateStartPreview();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+</body>
+</html>

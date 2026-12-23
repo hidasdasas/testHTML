@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kiểm tra ôn tập cuối kì 1 – GDKTPL 10</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
+
+  <!-- Live region centralized for status announcements -->
+  <div id="live-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-assertive" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="start-screen">
+    <main id="start-main" class="start-card" aria-labelledby="start-title">
+      <p class="start-kicker">Hệ thống kiểm tra trực tuyến mô phỏng LMS</p>
+      <h1 id="start-title" class="start-title">Kiểm tra ôn tập cuối kì 1<br>Môn Giáo dục Kinh tế và Pháp luật – Khối 10</h1>
+      <p class="start-subtitle">Năm học 2026–2027 · Dữ liệu trích xuất từ đề cương ôn tập</p>
+
+      <div class="spec-grid" aria-label="Thông tin bài kiểm tra">
+        <div class="spec-item">
+          <span class="spec-label">Thời gian quy định</span>
+          <strong class="spec-value" id="spec-duration">30 phút</strong>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Tổng số câu hỏi</span>
+          <strong class="spec-value" id="spec-total-questions">28 câu</strong>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Thang điểm</span>
+          <strong class="spec-value" id="spec-scale">10,00 điểm</strong>
+        </div>
+      </div>
+
+      <section class="config-panel" aria-labelledby="config-heading">
+        <div class="config-head">
+          <h2 id="config-heading" class="config-title">Tùy chỉnh phiên kiểm tra</h2>
+          <p class="config-sub">Chọn số câu cho từng phần và thời gian làm bài</p>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Cấu hình nhanh">
+          <button type="button" class="preset-btn is-active" data-preset="standard" aria-pressed="true">Chuẩn LMS (24/4 · 30p)</button>
+          <button type="button" class="preset-btn" data-preset="exam45" aria-pressed="false">Đề 45 phút (24/4 · 45p)</button>
+          <button type="button" class="preset-btn" data-preset="quick" aria-pressed="false">Ôn nhanh (12/2 · 15p)</button>
+          <button type="button" class="preset-btn" data-preset="full" aria-pressed="false">Toàn bộ đề cương (30/8 · 45p)</button>
+        </div>
+
+        <div class="config-grid">
+          <div class="config-field">
+            <div class="config-label-row">
+              <label for="cfg-p1" class="config-label">Phần I – Trắc nghiệm ABCD</label>
+              <span class="config-hint" id="cfg-p1-hint">0–30 câu</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-target="cfg-p1" data-step="-1" aria-label="Giảm số câu Phần I">−</button>
+              <input type="number" id="cfg-p1" class="stepper-input" min="0" max="30" step="1" value="24" inputmode="numeric" aria-describedby="cfg-p1-hint">
+              <button type="button" class="stepper-btn" data-target="cfg-p1" data-step="1" aria-label="Tăng số câu Phần I">+</button>
+            </div>
+          </div>
+
+          <div class="config-field">
+            <div class="config-label-row">
+              <label for="cfg-p2" class="config-label">Phần II – Trắc nghiệm Đúng / Sai</label>
+              <span class="config-hint" id="cfg-p2-hint">0–8 câu</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-target="cfg-p2" data-step="-1" aria-label="Giảm số câu Phần II">−</button>
+              <input type="number" id="cfg-p2" class="stepper-input" min="0" max="8" step="1" value="4" inputmode="numeric" aria-describedby="cfg-p2-hint">
+              <button type="button" class="stepper-btn" data-target="cfg-p2" data-step="1" aria-label="Tăng số câu Phần II">+</button>
+            </div>
+          </div>
+
+          <div class="config-field config-field-wide">
+            <div class="config-label-row">
+              <label for="cfg-minutes" class="config-label">Thời gian làm bài (phút)</label>
+              <span class="config-hint" id="cfg-minutes-hint">1–180 phút</span>
+            </div>
+            <div class="config-time-row">
+              <div class="stepper stepper-time">
+                <button type="button" class="stepper-btn" id="cfg-min-dec" data-target="cfg-minutes" data-step="-5" aria-label="Giảm 5 phút">−</button>
+                <input type="number" id="cfg-minutes" class="stepper-input" min="1" max="180" step="1" value="30" inputmode="numeric" aria-describedby="cfg-minutes-hint">
+                <button type="button" class="stepper-btn" id="cfg-min-inc" data-target="cfg-minutes" data-step="5" aria-label="Tăng 5 phút">+</button>
+              </div>
+              <label class="checkbox-label" for="cfg-unlimited">
+                <input type="checkbox" id="cfg-unlimited">
+                <span>Không giới hạn thời gian (đếm giờ tiến)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <p id="cfg-error" class="config-error" role="alert" hidden>Vui lòng chọn ít nhất 1 câu hỏi để bắt đầu làm bài.</p>
+      </section>
+
+      <div class="table-wrapper start-table-wrap" tabindex="0" role="region" aria-labelledby="structure-caption">
+        <table class="data-table start-table">
+          <caption id="structure-caption">Cấu trúc đề kiểm tra ngẫu nhiên (không tính tự luận vào điểm LMS)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Phần</th>
+              <th scope="col">Dạng câu hỏi</th>
+              <th scope="col">Số câu</th>
+              <th scope="col">Điểm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Phần I</th>
+              <td>Trắc nghiệm nhiều lựa chọn (A, B, C, D)</td>
+              <td class="num-cell" id="tbl-p1-count">24 câu</td>
+              <td class="num-cell" id="tbl-p1-pts">6,00 đ</td>
+            </tr>
+            <tr>
+              <th scope="row">Phần II</th>
+              <td>Trắc nghiệm Đúng – Sai (4 ý ngẫu nhiên/câu)</td>
+              <td class="num-cell" id="tbl-p2-count">4 câu</td>
+              <td class="num-cell" id="tbl-p2-pts">4,00 đ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="start-notes">
+        <li>Mặc định chuẩn LMS gồm <strong>28 câu / 30 phút</strong> rút ngẫu nhiên từ ngân hàng 38 câu trắc nghiệm đề cương (30 câu ABCD phân bổ đều 5 chủ đề + 8 câu tình huống Đúng – Sai).</li>
+        <li>Phần II chấm theo thang điểm chuẩn LMS THPT: đúng 1 ý được <strong>0,10 đ</strong> · 2 ý được <strong>0,25 đ</strong> · 3 ý được <strong>0,50 đ</strong> · 4 ý được <strong>1,00 đ</strong> (tự động quy đổi về thang <strong>10,00 điểm</strong> khi đổi số lượng câu).</li>
+        <li>Thứ tự đáp án A, B, C, D và các ý a, b, c, d trong từng tình huống Đúng – Sai được đảo ngẫu nhiên ở mỗi lượt làm bài (riêng <em>Câu 11</em> đề gốc in trùng 2 đáp án <em>“địa phương”</em> nên hệ thống chấp nhận cả 2).</li>
+        <li>Có thể <strong>ghim câu hỏi</strong> để xem lại sau và dùng <strong>khung chọn câu hỏi</strong> để di chuyển nhanh đến từng câu hoặc đáp án kèm giải thích chi tiết sau khi nộp bài.</li>
+      </ul>
+
+      <details class="essay-ref-details">
+        <summary class="essay-ref-summary">Xem tham khảo: 3 câu hỏi Tự luận &amp; Hướng dẫn giải trong đề cương</summary>
+        <div id="essay-ref-container" class="essay-ref-body"></div>
+      </details>
+
+      <div class="start-actions">
+        <button type="button" id="start-btn" class="btn btn-primary btn-lg">Bắt đầu làm bài</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- EXAM & REVIEW WORKSPACE -->
+  <div id="exam-screen" class="exam-screen" hidden>
+    <header class="lms-header">
+      <div class="lms-header-inner">
+        <div class="header-brand">
+          <span class="header-title">GDKTPL 10 – Kiểm tra cuối kì 1</span>
+          <span id="mode-badge" class="mode-badge">Đang làm bài</span>
+        </div>
+
+        <div class="header-status">
+          <span class="header-stat header-stat-desktop">Đã làm: <strong id="header-answered">0/28</strong></span>
+          <span class="header-stat header-stat-desktop">Đã ghim: <strong id="header-pinned">0</strong></span>
+          <span id="header-score-pill" class="header-score-pill" hidden></span>
+          <div class="timer-box" id="timer-box" aria-label="Thời gian còn lại">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span id="timer-display" class="timer-value">30:00</span>
+          </div>
+          <button type="button" id="header-action-btn" class="btn btn-primary header-action-desktop">Nộp bài</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- LEFT: QUESTIONS / REVIEW -->
+      <main id="main-content" class="questions-column" tabindex="-1">
+        <h1 id="exam-main-heading" class="visually-hidden">Bài kiểm tra Giáo dục Kinh tế và Pháp luật 10</h1>
+
+        <!-- Score summary banner shown only after submission -->
+        <section id="score-banner" class="score-banner" aria-labelledby="score-banner-title" hidden></section>
+
+        <!-- Empty filter state -->
+        <div id="empty-filter-msg" class="empty-filter-msg" hidden>
+          <p id="empty-filter-text">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>
+          <button type="button" id="reset-filter-btn" class="btn btn-secondary">Hiện tất cả câu hỏi</button>
+        </div>
+
+        <div id="questions-container"></div>
+      </main>
+
+      <!-- MOBILE BACKDROP FOR NAV DRAWER -->
+      <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+
+      <!-- RIGHT: QUESTION & ANSWER NAVIGATION PANEL -->
+      <aside id="nav-column" class="nav-column" aria-label="Khung chọn câu hỏi và đáp án">
+        <div class="nav-panel">
+          <div class="nav-panel-head">
+            <div>
+              <h2 class="nav-panel-title" id="nav-panel-title">Khung chọn câu hỏi</h2>
+              <p class="nav-panel-sub" id="nav-panel-sub">Chọn số câu để di chuyển nhanh</p>
+            </div>
+            <button type="button" id="close-nav-drawer-btn" class="drawer-close-btn" aria-label="Đóng khung chọn câu hỏi">Đóng ✕</button>
+          </div>
+
+          <div class="jump-control">
+            <label for="jump-select" class="jump-label">Di chuyển đến câu / đáp án</label>
+            <select id="jump-select" class="jump-select"></select>
+          </div>
+
+          <div class="filter-tabs" role="group" aria-label="Lọc danh sách câu hỏi">
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">Tất cả</button>
+            <button type="button" class="filter-tab" data-filter="pending" id="filter-pending-btn" aria-pressed="false">Chưa làm</button>
+            <button type="button" class="filter-tab" data-filter="pinned" aria-pressed="false">Đã ghim</button>
+          </div>
+
+          <nav id="nav-grid-container" class="nav-groups" aria-label="Danh sách câu hỏi theo phần"></nav>
+
+          <ul class="nav-legend" id="nav-legend" aria-label="Chú thích trạng thái câu hỏi"></ul>
+
+          <div class="nav-panel-actions">
+            <button type="button" id="sidebar-action-btn" class="btn btn-primary btn-block">Nộp bài</button>
+            <button type="button" id="sidebar-review-btn" class="btn btn-secondary btn-block" hidden>Đổi cấu hình đề</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- FIXED MOBILE BOTTOM BAR (<= 959px) -->
+    <div id="mobile-bottom-bar" class="mobile-bottom-bar" role="region" aria-label="Thanh thao tác nhanh trên điện thoại">
+      <button type="button" id="mobile-nav-btn" class="btn btn-secondary mobile-nav-btn" aria-expanded="false" aria-controls="nav-column">Câu hỏi (0/28)</button>
+      <button type="button" id="mobile-action-btn" class="btn btn-primary mobile-action-btn">Nộp bài</button>
+    </div>
+  </div>
+
+  <!-- CROSS-BROWSER SUBMIT CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal-overlay" hidden>
+    <div id="confirm-modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
+      <div class="modal-card-head">
+        <h2 id="confirm-dialog-title" class="dialog-title">Xác nhận nộp bài?</h2>
+        <button type="button" id="close-confirm-x-btn" class="modal-x-btn" aria-label="Hủy và đóng hộp thoại">✕</button>
+      </div>
+      <p class="dialog-desc" id="confirm-dialog-desc"></p>
+      <ul class="dialog-stats" id="confirm-dialog-stats"></ul>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-submit-btn" class="btn btn-secondary">Hủy nộp (Làm tiếp)</button>
+        <button type="button" id="confirm-submit-btn" class="btn btn-primary">Xác nhận nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="gdktpl-bank.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
